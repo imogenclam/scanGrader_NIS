@@ -1,0 +1,8 @@
+[Unit]
+Description=Consistent Scan Grader database and file backup
+RequiresMountsFor=/mnt/scangrader-backups
+
+[Service]
+Type=oneshot
+User=scangrader-deploy
+ExecStart=/usr/bin/python3 -B /opt/scangrader/ops/release.py backup

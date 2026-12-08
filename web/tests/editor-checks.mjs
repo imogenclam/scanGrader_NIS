@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict'
+
+export async function checkAssignmentEditor(page) {
+  const field = page.getByLabel('Условия задания')
+  await field.fill('корень')
+  await field.focus()
+  await field.evaluate(el => el.setSelectionRange(0, el.value.length))
+  await page.getByTitle('Корень', { exact: true }).click()
+  assert.equal(await field.inputValue(), '$\\sqrt{корень}$')
+  await page.getByText('Предпросмотр', { exact: true }).waitFor()
+  await field.fill('$xy$')
+  await field.evaluate(el => el.setSelectionRange(2, 2))
+  await page.getByTitle('Дробь', { exact: true }).click()
+  assert.equal(await field.inputValue(), '$x\\frac{}{}y$')
+  await field.fill('текст')
+  await field.evaluate(el => el.setSelectionRange(0, el.value.length))
+  await page.getByRole('button', { name: 'Ж', exact: true }).click()
+  assert.equal(await field.inputValue(), '\\textbf{текст}')
+  await page.getByRole('link', { name: 'Назад к предмету' }).click()
+  const dialog = page.getByRole('alertdialog')
+  await dialog.getByRole('button', { name: 'Остаться' }).click()
+  assert.equal(await field.inputValue(), '\\textbf{текст}')
+
+  await page.getByRole('button', { name: 'Добавить задачу' }).click()
+  const second = page.getByLabel('Максимальный балл за задачу 2', { exact: true })
+  await second.fill('0,5')
+  await page.getByText(/Всего баллов: 1[,.]5/).waitFor()
+  await page.getByRole('button', { name: 'Удалить задачу 2' }).click()
+  assert.equal(await second.count(), 0)
+}

@@ -1,0 +1,21 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "name": "mathjax",
+      "version": "3.2.2",
+      "purl": "pkg:npm/mathjax@3.2.2",
+      "bom-ref": "pkg:npm/mathjax@3.2.2"
+    },
+    {
+      "type": "library",
+      "name": "pdfjs-dist",
+      "version": "4.10.38",
+      "purl": "pkg:npm/pdfjs-dist@4.10.38",
+      "bom-ref": "pkg:npm/pdfjs-dist@4.10.38"
+    }
+  ]
+}

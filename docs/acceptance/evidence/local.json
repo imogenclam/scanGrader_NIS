@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-25",
+  "executor": "local automated tests",
+  "environment": {
+    "host": "Windows 11 x64",
+    "go": "1.26.11",
+    "node": "24.18.0",
+    "database": "isolated SQLite",
+    "external_model_calls": 0
+  },
+  "binary_sha256": "092fc2f7f4df9b1c260b4fbc57954194c9499c61888997ac7bdbfad2be65ec07",
+  "build": "go build -buildvcs=false -mod=readonly -trimpath ./cmd/server",
+  "checks": [
+    {
+      "check": "http",
+      "result": "passed",
+      "raw_log_sha256": "c87348158c3a0570b317e9fdb3a4ece8ceb841d6b7235ae681667713b0b5c52a",
+      "observations": [
+        "Регистрация, подтверждение почты и изоляция сессий проверены.",
+        "Публикация, права, повтор сдачи, ручная проверка и получение итога проверены."
+      ]
+    },
+    {
+      "check": "chrome",
+      "result": "passed",
+      "raw_log_sha256": "454bb4c1ebfeb4f75f575b650c727193ddc161ed40d405eb4d2e1b0f4a755172",
+      "observations": [
+        "Обе роли зарегистрированы. Проверены вход по email, профиль, вступление, публикация .tex и открытие первоначального PDF после повторной сдачи.",
+        "Проверены PDF.js, итог 0,7, права другого преподавателя, смена пароля, мобильное меню и обе темы."
+      ]
+    },
+    {
+      "check": "packages_go",
+      "result": "passed",
+      "raw_log_sha256": "ef4d57c0394ab432c2833fc747b2f9390d5dad77e0aaf75ea4867c38e7fa0706",
+      "observations": [
+        "ok  \tscangrader/internal/storage\t1.260s",
+        "ok  \tscangrader/internal/grading\t0.946s"
+      ]
+    },
+    {
+      "check": "classroom_go",
+      "result": "passed",
+      "raw_log_sha256": "32611955e1c245c97707170f3167bac660ef3e4954b4e66e2e6b904acd3845c8",
+      "observations": [
+        "--- PASS: TestClassroomFromPublicationToApprovedFractionalGrade (1.86s)",
+        "--- PASS: TestVerifiedTeacherCanCreateOnlyOwnSubjects (0.90s)"
+      ]
+    },
+    {
+      "check": "failures_observability",
+      "result": "passed",
+      "raw_log_sha256": "33078059d784988b69f48ca9639a6dd1ae900161de68711d530448f4ae1d32d0",
+      "observations": [
+        "184: 5 черновиков, 6 ручных исходов, 11 пар событий, 0 утечек контрольных значений",
+        "--- PASS: TestAcceptanceFailuresAndProcessingLog (14.42s)"
+      ]
+    }
+  ]
+}

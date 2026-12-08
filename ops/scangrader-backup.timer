@@ -1,0 +1,10 @@
+[Unit]
+Description=Back up Scan Grader every twelve hours
+
+[Timer]
+OnCalendar=*-*-* 00,12:00:00 UTC
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
