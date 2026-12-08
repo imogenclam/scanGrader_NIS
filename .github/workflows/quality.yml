@@ -106,10 +106,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - name: Install fixed Trivy
-        uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514
-        with:
-          version: v0.61.1
+      - name: Install Trivy
+        run: bash ci/install-trivy.sh
       - name: Scan dependency manifests
         run: |
           mkdir -p test-results/dependencies
@@ -136,14 +134,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514
-        with:
-          version: v0.61.1
-      - name: Build and scan image
+      - name: Install Trivy
+        run: bash ci/install-trivy.sh
+      - name: Build the runtime image
         run: |
           mkdir -p test-results/image
           docker build --tag "scangrader:$SOURCE_SHA" . |& tee test-results/image/build.txt
           docker image inspect --format '{{.Id}}' "scangrader:$SOURCE_SHA" > test-results/image/id.txt
+      - name: Render a sample PDF inside the image
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,mode=1777 \
+            -e XDG_CACHE_HOME=/tmp/cache \
+            --mount "type=bind,src=$PWD/internal/ai/testdata,dst=/fixtures,readonly" \
+            --entrypoint sh "scangrader:$SOURCE_SHA" -ec '
+              test -n "$(fc-list :lang=ru family)"
+              gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=jpeggray -r150 \
+                -sOutputFile=/tmp/page-%d.jpg /fixtures/addition.pdf
+              test -s /tmp/page-1.jpg'
+      - name: Scan the runtime image
+        run: |
           trivy image --severity HIGH,CRITICAL --scanners vuln --exit-code 1 --format json \
             --output test-results/image/image-security.json "scangrader:$SOURCE_SHA"
       - uses: actions/upload-artifact@v4

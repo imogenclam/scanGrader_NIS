@@ -15,9 +15,11 @@ COPY web/assets.go ./web/
 COPY --from=frontend /src/web/dist ./web/dist
 RUN CGO_ENABLED=0 go build -trimpath -o /out/scangrader ./cmd/server
 
-FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates ghostscript && rm -rf /var/lib/apt/lists/* \
-    && useradd --system --uid 10001 --create-home scangrader && install -d -o scangrader -g scangrader /data
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+RUN apk add --no-cache ca-certificates font-dejavu ghostscript \
+    && addgroup -S -g 10001 scangrader \
+    && adduser -S -D -u 10001 -G scangrader scangrader \
+    && install -d -o scangrader -g scangrader /data
 COPY --from=backend /out/scangrader /usr/local/bin/scangrader
 USER scangrader
 ENV SG_ADDR=:8080 SG_DATA_DIR=/data

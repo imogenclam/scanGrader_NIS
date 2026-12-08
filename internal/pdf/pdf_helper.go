@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"runtime/debug"
 	"runtime/metrics"
 	"strconv"
@@ -28,7 +29,7 @@ const (
 )
 
 // потолок памяти помощника, тесты уменьшают
-var pdfHelperMem int64 = 1536 << 20
+var pdfHelperMem uint32 = 1536 << 20
 
 // помощники для сдач и пометок; у фонового сжатия свой слот
 var helperSlots = make(chan struct{}, 2)
@@ -46,16 +47,18 @@ func ServePDFHelper() {
 	if op == "" {
 		return
 	}
-	limit, err := strconv.ParseInt(os.Getenv(pdfHelperMemEnv), 10, 64) // rules:allow go-getenv — передаёт родитель
-	if err != nil || limit <= 0 {
-		limit = pdfHelperMem
-	}
+	limit := helperMemoryLimit(os.Getenv(pdfHelperMemEnv), helperMaxMemory(op)) // rules:allow go-getenv — передаёт родитель
 	prepareHelperProcess(limit)
 	// без HOME pdfcpu завёл бы папку настроек во временной
 	api.DisableConfigDir()
 	safe.Go("pdf-helper-memory", func() { watchHelperMemory(limit) })
 
 	code := 2
+	for _, name := range os.Args[1:] {
+		if !filepath.IsLocal(name) || name == "." {
+			os.Exit(code)
+		}
+	}
 	switch op {
 	case "shrink":
 		if len(os.Args) == 3 {
@@ -70,12 +73,40 @@ func ServePDFHelper() {
 	os.Exit(code)
 }
 
-func watchHelperMemory(limit int64) {
-	debug.SetMemoryLimit(limit * 3 / 4)
+// Родитель передаёт открытый оригинал через stdin. При прямом запуске
+// помощника именованный файл доступен только внутри рабочего каталога.
+func openHelperInput(name string) (*os.File, error) {
+	if name == "-" {
+		return os.Stdin, nil
+	}
+	return os.OpenInRoot(".", name)
+}
+
+func helperMaxMemory(op string) uint32 {
+	if op == "shrink" {
+		return shrinkHelperMem
+	}
+	return pdfHelperMem
+}
+
+func helperMemoryLimit(raw string, ceiling uint32) uint32 {
+	n, err := strconv.ParseUint(raw, 10, 32)
+	if err != nil || n == 0 || n > uint64(ceiling) {
+		return ceiling
+	}
+	return uint32(n)
+}
+
+func helperMemoryExceeded(used uint64, limit uint32) bool {
+	return used > uint64(limit)
+}
+
+func watchHelperMemory(limit uint32) {
+	debug.SetMemoryLimit(int64(limit) * 3 / 4)
 	sample := []metrics.Sample{{Name: "/memory/classes/total:bytes"}}
 	for {
 		metrics.Read(sample)
-		if int64(sample[0].Value.Uint64()) > limit {
+		if helperMemoryExceeded(sample[0].Value.Uint64(), limit) {
 			fmt.Fprintln(os.Stderr, "PDF-помощник: превышен предел памяти")
 			os.Exit(pdfHelperOOMExit)
 		}
@@ -84,14 +115,10 @@ func watchHelperMemory(limit int64) {
 }
 
 func helperEnv(op string) []string {
-	mem := pdfHelperMem
-	if op == "shrink" {
-		mem = shrinkHelperMem
-	}
 	env := []string{
 		"GOMAXPROCS=1",
 		pdfHelperEnv + "=" + op,
-		pdfHelperMemEnv + "=" + strconv.FormatInt(mem, 10),
+		pdfHelperMemEnv + "=" + strconv.FormatUint(uint64(helperMaxMemory(op)), 10),
 	}
 	for _, kv := range os.Environ() {
 		if k, _, _ := strings.Cut(kv, "="); helperEnvKeys[strings.ToUpper(k)] {
@@ -102,15 +129,32 @@ func helperEnv(op string) []string {
 }
 
 // runPDFHelper запускает помощника и возвращает его вывод; слот helperSlots берёт вызывающий
-func runPDFHelper(ctx context.Context, op string, args ...string) (string, error) {
+func runPDFHelper(ctx context.Context, op, src, dst string) (string, error) {
 	if !helperServed.Load() {
 		return "", errors.New("PDF-помощник: в main или TestMain не вызван ServePDFHelper")
+	}
+	// Каталоги и имена выбирает родитель при сохранении работы.
+	dir := filepath.Dir(src)
+	input, err := os.OpenInRoot(dir, filepath.Base(src))
+	if err != nil {
+		if op == "check" {
+			return "", fmt.Errorf("%w: %w", errPDFUnreadable, err)
+		}
+		return "", err
+	}
+	defer input.Close()
+	args := []string{"-"}
+	if dst != "" {
+		dir = filepath.Dir(dst)
+		args = append(args, filepath.Base(dst))
 	}
 	cmd, err := helperCommand(ctx, args)
 	if err != nil {
 		return "", err
 	}
 	cmd.Env = helperEnv(op)
+	cmd.Dir = dir
+	cmd.Stdin = input
 	var out bytes.Buffer
 	cmd.Stdout = &out
 	cmd.Stderr = os.Stderr

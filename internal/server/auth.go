@@ -284,7 +284,7 @@ func (a *App) verifyEmail(w http.ResponseWriter, r *http.Request, _ User) error 
 	if err != nil {
 		return err
 	}
-	a.cookie(w, sessionKey, int(sessionTTL.Seconds()))
+	a.cookie(w, r, sessionKey, int(sessionTTL.Seconds()))
 	writeJSON(w, 200, map[string]any{"success": true, "message": "Аккаунт создан", "user_id": id, "user_type": "student", "teacher_request": requestTeacher})
 	return nil
 }

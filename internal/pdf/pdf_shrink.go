@@ -10,6 +10,7 @@ import (
 	"log/slog"
 	"math"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -35,7 +36,7 @@ const shrinkQueueMax = 512
 var shrinkSlots = make(chan struct{}, 1)
 
 // потолок сжатия меньше общего: два помощника приёма и сжатие влезают в память сервиса
-var shrinkHelperMem int64 = 768 << 20
+var shrinkHelperMem uint32 = 768 << 20
 
 var shrinkLane = newBgLane(shrinkSlots, shrinkQueueMax)
 
@@ -64,6 +65,12 @@ func downscaleToLongSide(src image.Image, maxSide int) image.Image {
 // shrinkPDFImages кладёт в dst копию src с уменьшенными фото; исходник не меняется.
 // false — копии нет: фото и так небольшие или копия не прошла проверку листов.
 func shrinkPDFImages(src, dst string) bool {
+	if dstInfo, err := os.Stat(dst); err == nil {
+		srcInfo, err := os.Stat(src)
+		if err != nil || os.SameFile(srcInfo, dstInfo) {
+			return false
+		}
+	}
 	if !acquireShrinkSlot() {
 		slog.Warn("PDF: очередь сжатия полна, файл как есть", "file", src)
 		return false
@@ -72,11 +79,23 @@ func shrinkPDFImages(src, dst string) bool {
 
 	ctx, cancel := context.WithTimeout(context.Background(), shrinkTimeout)
 	defer cancel()
-	out, err := runPDFHelper(ctx, "shrink", src, dst)
+	// Помощник пишет в отдельный каталог. Родитель публикует готовую копию
+	// и удаляет незаконченные файлы, в том числе после остановки помощника.
+	dir, err := os.MkdirTemp(filepath.Dir(dst), ".pdf-shrink-*")
+	if err != nil {
+		slog.Warn("PDF: не создан каталог сжатия", "file", src, "err", err)
+		return false
+	}
+	defer os.RemoveAll(dir)
+	work := filepath.Join(dir, "copy.pdf")
+	out, err := runPDFHelper(ctx, "shrink", src, work)
 	switch lastWord(out) {
 	case "ok":
 		if err == nil {
-			return true
+			err = os.Rename(work, dst)
+			if err == nil {
+				return true
+			}
 		}
 	case "rejected":
 		rejectedCompressed.Add(1)
@@ -85,8 +104,6 @@ func shrinkPDFImages(src, dst string) bool {
 	if err != nil {
 		slog.Warn("PDF: фото не уменьшены, помощник", "file", src, "err", err)
 	}
-	os.Remove(dst)
-	os.Remove(dst + ".tmp")
 	return false
 }
 
@@ -100,13 +117,19 @@ func lastWord(out string) string {
 
 // shrinkPDFImagesLocal работает в помощнике и печатает итог: ok, same или rejected
 func shrinkPDFImagesLocal(src, dst string) {
-	orig, err := os.ReadFile(src)
+	input, err := openHelperInput(src)
+	if err != nil {
+		fmt.Println("same")
+		return
+	}
+	defer input.Close()
+	info, err := input.Stat()
 	if err != nil {
 		fmt.Println("same")
 		return
 	}
 	conf := model.NewDefaultConfiguration()
-	ctx, err := api.ReadValidateAndOptimize(bytes.NewReader(orig), conf)
+	ctx, err := api.ReadValidateAndOptimize(input, conf)
 	if err != nil {
 		slog.Warn("PDF: фото не уменьшить, pdfcpu не разобрал файл", "file", src, "err", err)
 		fmt.Println("same")
@@ -130,7 +153,7 @@ func shrinkPDFImagesLocal(src, dst string) {
 		fmt.Println("same")
 		return
 	}
-	if out.Len() >= len(orig) {
+	if int64(out.Len()) >= info.Size() {
 		fmt.Println("same")
 		return
 	}
@@ -140,18 +163,25 @@ func shrinkPDFImagesLocal(src, dst string) {
 		fmt.Println("rejected")
 		return
 	}
-	tmp := dst + ".tmp"
-	if err := os.WriteFile(tmp, out.Bytes(), 0o600); err != nil {
-		os.Remove(tmp)
+	root, err := os.OpenRoot(".")
+	if err != nil {
 		fmt.Println("same")
 		return
 	}
-	if err := os.Rename(tmp, dst); err != nil {
-		os.Remove(tmp)
+	defer root.Close()
+	f, err := root.OpenFile(dst, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
+	if err != nil {
 		fmt.Println("same")
 		return
 	}
-	slog.Info("PDF: фото уменьшены", "file", src, "px", maxScanSide, "from", len(orig), "to", out.Len())
+	written, writeErr := out.WriteTo(f)
+	closeErr := f.Close()
+	if writeErr != nil || closeErr != nil {
+		root.Remove(dst)
+		fmt.Println("same")
+		return
+	}
+	slog.Info("PDF: фото уменьшены", "file", src, "px", maxScanSide, "from", info.Size(), "to", written)
 	fmt.Println("ok")
 }
 

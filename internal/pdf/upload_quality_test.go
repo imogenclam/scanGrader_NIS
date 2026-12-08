@@ -60,7 +60,7 @@ func assignmentScan(t *testing.T, pages ...[]byte) string {
 func TestUploadReportsBlankPagesAndKeepsSparseHandwriting(t *testing.T) {
 	white, handwriting := studentScan(t, false), studentScan(t, true)
 	name := assignmentScan(t, white, handwriting, white)
-	report, err := checkPDFFile(name)
+	report, err := checkPDFInHelper(t.Context(), name)
 	if err != nil || report.Pages != 3 || report.ImagePages != 1 || !slices.Equal(report.Bad, []int{1, 3}) {
 		t.Fatalf("результат разбора по страницам: %+v, %v", report, err)
 	}
@@ -94,7 +94,7 @@ func TestUploadPageLimitAcceptsFiveAndPreservesOriginal(t *testing.T) {
 		t.Fatal("исходный PDF изменён")
 	}
 	over := assignmentScan(t, append(pages, page)...)
-	if _, err := checkPDFFile(over); !errors.Is(err, errPDFTooMany) {
+	if _, err := checkPDFInHelper(t.Context(), over); !errors.Is(err, errPDFTooMany) {
 		t.Fatal("не обнаружено превышение числа страниц", err)
 	}
 	problem := Check(context.Background(), over)
@@ -103,7 +103,7 @@ func TestUploadPageLimitAcceptsFiveAndPreservesOriginal(t *testing.T) {
 	}
 }
 
-// Выполняем внутренний шаг сжатия и читаем результат повторно, как при выдаче работы.
+// Читаем результат работы помощника повторно, как при выдаче работы.
 func TestWorkingCopyKeepsBothPagesAndOriginalBytes(t *testing.T) {
 	var capture bytes.Buffer
 	if err := jpeg.Encode(&capture, photo(2400, 1200), &jpeg.Options{Quality: 96}); err != nil {
@@ -114,15 +114,20 @@ func TestWorkingCopyKeepsBothPagesAndOriginalBytes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	work := name + ".copy.pdf"
-	shrinkPDFImagesLocal(name, work)
+	work := filepath.Join(t.TempDir(), "graded copy.pdf")
+	if !Compress(name, work) {
+		t.Fatal("помощник не записал рабочую копию")
+	}
 	compacted, err := os.ReadFile(work)
 	if err != nil || len(compacted) >= len(original) {
 		t.Fatalf("рабочая копия: %v, длины %d/%d", err, len(compacted), len(original))
 	}
-	report, err := checkPDFFile(work)
+	report, err := checkPDFInHelper(t.Context(), work)
 	if err != nil || report.Pages != 2 || report.ImagePages != 2 || len(report.Bad) != 0 {
 		t.Fatalf("после сжатия не читаются обе страницы: %+v %v", report, err)
+	}
+	if Compress(name, name) {
+		t.Fatal("помощник заменил оригинал рабочей копией")
 	}
 	after, err := os.ReadFile(name)
 	if err != nil || !bytes.Equal(after, original) {

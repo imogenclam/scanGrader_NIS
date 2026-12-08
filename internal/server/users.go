@@ -8,7 +8,9 @@ import (
 	"encoding/base64"
 	"errors"
 	"fmt"
+	"net"
 	"net/http"
+	"net/url"
 	"strings"
 	"time"
 
@@ -52,8 +54,19 @@ func token() (string, error) {
 
 const sessionCookie = "sg_session"
 
-func (a *App) cookie(w http.ResponseWriter, value string, age int) {
-	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Value: value, Path: "/", MaxAge: age, Secure: a.secureCookie, HttpOnly: true, SameSite: http.SameSiteLaxMode})
+func (a *App) cookie(w http.ResponseWriter, r *http.Request, value string, age int) {
+	cookie := &http.Cookie{
+		Name: sessionCookie, Value: value, Path: "/", MaxAge: age,
+		Secure: true, HttpOnly: true, SameSite: http.SameSiteLaxMode,
+	}
+	// За HTTPS-прокси Secure обязателен и на внутреннем HTTP-соединении.
+	if !a.secureCookie && r.TLS == nil {
+		host := (&url.URL{Host: r.Host}).Hostname()
+		if strings.EqualFold(strings.TrimSuffix(host, "."), "localhost") || net.ParseIP(host).IsLoopback() {
+			cookie.Secure = false
+		}
+	}
+	http.SetCookie(w, cookie)
 }
 
 const sessionTTL = 7 * 24 * time.Hour
@@ -157,7 +170,7 @@ func (a *App) login(w http.ResponseWriter, r *http.Request, _ User) error {
 	}
 	a.auth.attempts.RecordSuccess(pair)
 	a.auth.attempts.RecordSuccess(loginKey)
-	a.cookie(w, key, int(sessionTTL.Seconds()))
+	a.cookie(w, r, key, int(sessionTTL.Seconds()))
 	writeJSON(w, 200, struct {
 		User
 		Success  bool        `json:"success"`
@@ -178,7 +191,7 @@ func (a *App) logout(w http.ResponseWriter, r *http.Request, _ User) error {
 			return err
 		}
 	}
-	a.cookie(w, "", -1)
+	a.cookie(w, r, "", -1)
 	w.WriteHeader(204)
 	return nil
 }

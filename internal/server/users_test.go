@@ -31,6 +31,68 @@ func accountSite(t *testing.T) (*App, actor, string) {
 	return app, newActor(site.URL), dir
 }
 
+func TestSessionCookieTransport(t *testing.T) {
+	t.Setenv("SG_SMTP_HOST", "")
+	for _, tc := range []struct {
+		name, origin string
+		forceSecure  bool
+		wantSecure   bool
+	}{
+		{"local HTTP", "http://localhost:5173", false, false},
+		{"loopback IPv4", "http://127.0.0.1:8080", false, false},
+		{"loopback IPv6", "http://[::1]:8080", false, false},
+		{"direct TLS", "https://localhost:8080", false, true},
+		{"configured HTTPS proxy", "http://127.0.0.1:8080", true, true},
+		{"external host", "http://localhost.example.org", false, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			app, err := Open(t.TempDir(), tc.forceSecure)
+			if err != nil {
+				t.Fatal(err)
+			}
+			t.Cleanup(app.Close)
+			password, err := app.SeedTeacher()
+			if err != nil {
+				t.Fatal(err)
+			}
+			login, err := json.Marshal(credentials{Login: "teacher", Password: password})
+			if err != nil {
+				t.Fatal(err)
+			}
+			routes := app.Routes(http.NotFoundHandler())
+			var cookie *http.Cookie
+			for _, step := range []struct {
+				path           string
+				body           io.Reader
+				status, maxAge int
+			}{
+				{"/api/login", bytes.NewReader(login), http.StatusOK, 7 * 24 * 60 * 60},
+				{"/api/logout", nil, http.StatusNoContent, -1},
+			} {
+				req := httptest.NewRequest(http.MethodPost, tc.origin+step.path, step.body)
+				req.Header.Set("X-Forwarded-Proto", "http")
+				req.Header.Set("X-Forwarded-Host", "localhost")
+				if cookie != nil {
+					req.AddCookie(cookie)
+				}
+				w := httptest.NewRecorder()
+				routes.ServeHTTP(w, req)
+				cookies := w.Result().Cookies()
+				if w.Code != step.status || len(cookies) != 1 {
+					t.Fatalf("%s: status=%d, cookies=%d", step.path, w.Code, len(cookies))
+				}
+				cookie = cookies[0]
+				if cookie.Name != "sg_session" || cookie.Domain != "" || cookie.Path != "/" ||
+					cookie.Secure != tc.wantSecure || !cookie.HttpOnly || cookie.SameSite != http.SameSiteLaxMode ||
+					cookie.MaxAge != step.maxAge || (cookie.Value == "") != (step.maxAge < 0) {
+					t.Errorf("%s: name=%q domain=%q path=%q Secure=%v HttpOnly=%v SameSite=%v MaxAge=%d empty=%v",
+						step.path, cookie.Name, cookie.Domain, cookie.Path, cookie.Secure, cookie.HttpOnly, cookie.SameSite, cookie.MaxAge, cookie.Value == "")
+				}
+			}
+		})
+	}
+}
+
 func sendFields(t *testing.T, client actor, route string, fields map[string]string, status int) map[string]any {
 	t.Helper()
 	body, err := json.Marshal(fields)

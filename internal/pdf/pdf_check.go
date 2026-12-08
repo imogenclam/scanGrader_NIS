@@ -9,7 +9,6 @@ import (
 	"log/slog"
 	"math"
 	"net/http"
-	"os"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -52,7 +51,7 @@ func SubmitPDFStats() (rejected, compressRejected int64) {
 }
 
 func checkPDFFile(path string) (pdfReport, error) {
-	f, err := os.Open(path)
+	f, err := openHelperInput(path)
 	if err != nil {
 		return pdfReport{}, err
 	}
@@ -289,7 +288,7 @@ func parseReport(out string) (pdfReport, error) {
 func checkPDFInHelper(ctx context.Context, path string) (pdfReport, error) {
 	ctx, cancel := context.WithTimeout(ctx, mergeTimeout)
 	defer cancel()
-	out, err := runPDFHelper(ctx, "check", path)
+	out, err := runPDFHelper(ctx, "check", path, "")
 	if rep, perr := parseReport(out); perr == nil || errors.Is(perr, errPDFHeavy) || errors.Is(perr, errPDFUnreadable) || errors.Is(perr, errPDFTooMany) {
 		return rep, perr
 	}

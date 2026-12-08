@@ -11,7 +11,7 @@ import (
 )
 
 // при нехватке памяти ОС убивает помощника, а не сервер
-func prepareHelperProcess(limit int64) {
+func prepareHelperProcess(limit uint32) {
 	if err := os.WriteFile("/proc/self/oom_score_adj", []byte("1000"), 0); err != nil {
 		fmt.Fprintln(os.Stderr, "PDF-помощник: oom_score_adj:", err)
 	}

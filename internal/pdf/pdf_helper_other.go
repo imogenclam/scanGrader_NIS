@@ -9,7 +9,7 @@ import (
 )
 
 // вне Linux остаётся только сторож памяти
-func prepareHelperProcess(int64) {}
+func prepareHelperProcess(uint32) {}
 
 func helperCommand(ctx context.Context, args []string) (*exec.Cmd, error) {
 	exe, err := os.Executable()
