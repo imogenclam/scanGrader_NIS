@@ -17,7 +17,7 @@ func TestPDFHelperRequiresLocalNames(t *testing.T) {
 		}
 		cmd.Dir = filepath.Dir(path)
 		cmd.Env = helperEnv("check")
-		out, err := cmd.CombinedOutput()
+		out, err := cmd.Output()
 		if name == path {
 			var exit *exec.ExitError
 			if !errors.As(err, &exit) || exit.ExitCode() != 2 {
