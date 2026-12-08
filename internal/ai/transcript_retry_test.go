@@ -4,7 +4,6 @@ import (
 	"context"
 	"net/http"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"testing"
 
@@ -18,16 +17,7 @@ func TestMain(m *testing.M) {
 }
 
 func TestReviewReusesOnlyCompleteOCRForSameInputAndModel(t *testing.T) {
-	renderer := false
-	for _, name := range []string{"gs", "gswin64c", "gswin32c", "pdftoppm"} {
-		if _, err := exec.LookPath(name); err == nil {
-			renderer = true
-			break
-		}
-	}
-	if !renderer {
-		t.Skip("нужен Ghostscript или Poppler")
-	}
+	requireRenderer(t)
 	body, err := os.ReadFile(filepath.Join("testdata", "addition.pdf"))
 	if err != nil {
 		t.Fatal(err)

@@ -40,13 +40,19 @@ async function loopbackPort() {
   return port
 }
 
-export async function withService(executable, run) {
+export async function withService(executable, run, { apimiraKey = '', apimiraModel = '' } = {}) {
   const binary = resolve(executable)
   const dataDir = await mkdtemp(join(tmpdir(), 'scangrader-contract-'))
   const addr = '127.0.0.1:' + await loopbackPort()
   const options = {
     cwd: dataDir,
-    env: { ...process.env, SG_DATA_DIR: dataDir, SG_SMTP_HOST: '', SG_SMTP_FROM: '', SG_SMTP_USER: '', SG_SMTP_PASSWORD: '', SG_OCR_KEY: '', SG_OCR_FOLDER: '', SG_MODEL_URL: '', SG_MODEL_NAME: '', SG_MODEL_KEY: '', SG_SECURE_COOKIE: '0' },
+    env: {
+      ...process.env, SG_DATA_DIR: dataDir, SG_SECURE_COOKIE: '0',
+      SG_SMTP_HOST: '', SG_SMTP_FROM: '', SG_SMTP_USER: '', SG_SMTP_PASSWORD: '',
+      SG_OCR_URL: '', SG_OCR_MODEL: '', SG_OCR_KEY: '', SG_OCR_FOLDER: '',
+      SG_MODEL_URL: '', SG_MODEL_NAME: '', SG_MODEL_KEY: '',
+      APIMIRA_KEY: apimiraKey, APIMIRA_MODEL: apimiraModel,
+    },
   }
   let child
   let finished

@@ -18,18 +18,19 @@ import (
 	"scangrader/internal/grading"
 )
 
-// Используем тот же PDF, что и в сквозном HTTP-примере. Ответы внешних сервисов фиксированы.
-func TestRenderedScanToDraft(t *testing.T) {
-	hasRenderer := false
+func requireRenderer(t *testing.T) {
+	t.Helper()
 	for _, cmd := range []string{"gs", "gswin64c", "gswin32c", "pdftoppm"} {
 		if _, err := exec.LookPath(cmd); err == nil {
-			hasRenderer = true
-			break
+			return
 		}
 	}
-	if !hasRenderer {
-		t.Skip("Для проверки рендеринга установите Ghostscript или Poppler")
-	}
+	t.Skip("Для проверки рендеринга установите Ghostscript или Poppler")
+}
+
+// Используем тот же PDF, что и в сквозном HTTP-примере. Ответы внешних сервисов фиксированы.
+func TestRenderedScanToDraft(t *testing.T) {
+	requireRenderer(t)
 	path := filepath.Join(t.TempDir(), "scan.pdf")
 	doc, err := os.ReadFile(filepath.Join("testdata", "addition.pdf"))
 	if err != nil {

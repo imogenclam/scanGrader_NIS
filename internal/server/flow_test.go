@@ -26,7 +26,12 @@ import (
 	"scangrader/internal/pdf"
 )
 
-func TestMain(m *testing.M) { pdf.ServePDFHelper(); os.Exit(m.Run()) }
+func TestMain(m *testing.M) {
+	pdf.ServePDFHelper()
+	os.Unsetenv("APIMIRA_KEY")
+	os.Unsetenv("SG_MODEL_KEY")
+	os.Exit(m.Run())
+}
 
 type actor struct {
 	url    string

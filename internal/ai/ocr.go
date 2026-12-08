@@ -19,6 +19,7 @@ type OCRClient struct {
 	FolderID string
 	Model    string
 	HTTP     *http.Client
+	vision   *ChatClient
 }
 
 func newOCRClient(endpoint, key, folder, model string) *OCRClient {
@@ -35,6 +36,9 @@ func newOCRClient(endpoint, key, folder, model string) *OCRClient {
 }
 
 func (y *OCRClient) ocrPage(ctx context.Context, imagePath string) (string, error) {
+	if y.vision != nil {
+		return y.vision.transcribePage(ctx, imagePath)
+	}
 	raw, err := os.ReadFile(imagePath)
 	if err != nil {
 		return "", err

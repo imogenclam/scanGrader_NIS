@@ -19,14 +19,17 @@ type transcriptEntry struct {
 	Text string `json:"text"`
 }
 
-func transcriptKey(original, endpoint, model, revision string) (string, error) {
+func transcriptKey(original string, ocr *OCRClient, revision string) (string, error) {
 	f, err := os.Open(original)
 	if err != nil {
 		return "", err
 	}
 	defer f.Close()
 	hash := sha256.New()
-	io.WriteString(hash, transcriptFormat+"\x00"+endpoint+"\x00"+model+"\x00"+revision+"\x00")
+	io.WriteString(hash, transcriptFormat+"\x00"+ocr.Endpoint+"\x00"+ocr.Model+"\x00"+revision+"\x00")
+	if ocr.vision != nil {
+		io.WriteString(hash, visionInstruction+"\x00")
+	}
 	if _, err := io.Copy(hash, f); err != nil {
 		return "", err
 	}

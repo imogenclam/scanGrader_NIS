@@ -51,16 +51,35 @@ func serviceURL(raw string) bool {
 		endpoint.User == nil && endpoint.RawQuery == "" && endpoint.Fragment == ""
 }
 
+const apiMiraBase = "https://apimira.com/v1"
+const defaultMiraModel = "anthropic/claude-sonnet-4.6"
+
 func FromEnv() *Pipeline {
-	ocr := newOCRClient(os.Getenv("SG_OCR_URL"), os.Getenv("SG_OCR_KEY"), os.Getenv("SG_OCR_FOLDER"), os.Getenv("SG_OCR_MODEL"))
 	base := strings.TrimRight(os.Getenv("SG_MODEL_URL"), "/")
 	model, key := os.Getenv("SG_MODEL_NAME"), os.Getenv("SG_MODEL_KEY")
-	if ocr == nil || !serviceURL(base) || model == "" || key == "" {
+	if base == "" && model == "" && key == "" {
+		base, key = apiMiraBase, os.Getenv("APIMIRA_KEY")
+		model = os.Getenv("APIMIRA_MODEL")
+		if model == "" {
+			model = defaultMiraModel
+		}
+	}
+	if !serviceURL(base) || model == "" || strings.TrimSpace(key) == "" {
+		return nil
+	}
+	chat := &ChatClient{key, base, model, &http.Client{Timeout: 110 * time.Second}}
+	endpoint, ocrKey := os.Getenv("SG_OCR_URL"), os.Getenv("SG_OCR_KEY")
+	folder, reader := os.Getenv("SG_OCR_FOLDER"), os.Getenv("SG_OCR_MODEL")
+	ocr := newOCRClient(endpoint, ocrKey, folder, reader)
+	if base == apiMiraBase && endpoint == "" && ocrKey == "" && folder == "" && reader == "" {
+		ocr = &OCRClient{Endpoint: base + "/chat/completions", Model: model, vision: chat}
+	}
+	if ocr == nil {
 		return nil
 	}
 	return &Pipeline{
 		OCR:           ocr,
-		Chat:          &ChatClient{key, base, model, &http.Client{Timeout: 110 * time.Second}},
+		Chat:          chat,
 		OCRRevision:   os.Getenv("SG_OCR_REVISION"),
 		ModelRevision: os.Getenv("SG_MODEL_REVISION"),
 	}
@@ -76,7 +95,7 @@ func (p *Pipeline) Review(ctx context.Context, path, title, statement, reference
 	if p == nil || p.OCR == nil || p.Chat == nil {
 		return nil, ErrNotConfigured
 	}
-	key, err := transcriptKey(path, p.OCR.Endpoint, p.OCR.Model, p.OCRRevision)
+	key, err := transcriptKey(path, p.OCR, p.OCRRevision)
 	if err != nil {
 		return nil, fmt.Errorf("чтение оригинала PDF: %w", err)
 	}
@@ -116,7 +135,7 @@ func (c *ChatClient) grade(ctx context.Context, transcript, title, statement, re
 		return nil, err
 	}
 	system := fmt.Sprintf("%s\nЗадание: %s\nУсловия:\n%s\nЗакрытый эталон преподавателя:\n%s\nНомера задач и максимумы: %s", rubric, title, statement, reference, criteria)
-	raw, err := c.chat(ctx, c.Model, []map[string]string{{"role": "system", "content": system}, {"role": "user", "content": transcript}}, 4096)
+	raw, err := c.chat(ctx, []chatMessage{{"system", system}, {"user", transcript}}, 4096)
 	if err != nil {
 		return nil, err
 	}

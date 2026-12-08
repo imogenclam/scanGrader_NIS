@@ -30,7 +30,37 @@ function submissionForm(pdf) {
   return form
 }
 
-async function classroom(base, mailDir, teacherPassword) {
+async function checkMiraDraft(teacher, student, send) {
+  const { id } = await student('POST', send, 201, submissionForm(examplePDF(4)))
+  const work = `/api/submissions/${id}`
+  const deadline = Date.now() + 300_000
+  let submission
+  do {
+    submission = (await teacher('GET', work, 200)).submission
+    if (submission.state === 'draft') break
+    assert.notEqual(submission.state, 'manual', submission.reason)
+    await delay(500)
+  } while (Date.now() < deadline)
+  assert.equal(submission.state, 'draft', 'Ожидался черновик ИИ')
+  assert.equal(submission.draft.length, 1)
+  const [grade] = submission.draft
+  assert.equal(grade.number, 1)
+  assert.equal(grade.score, 1, 'Решение 2 + 2 = 4 заслуживает полный балл')
+  assert.ok(grade.comment.trim())
+  const meta = submission.review_context
+  assert.ok(meta.ocr_model)
+  assert.equal(meta.ocr_model, meta.grading_model)
+  const before = (await student('GET', work, 200)).submission
+  assert.equal(before.state, 'waiting')
+  assert.ok(!('draft' in before))
+  await teacher('POST', work + '/approve', 200, { grades: submission.draft })
+  const result = (await student('GET', work, 200)).submission
+  assert.equal(result.state, 'approved')
+  assert.deepEqual(result.final, submission.draft)
+  console.log(`APIMira: ${meta.ocr_model}, 1 страница, 1/1 балла. Студент получил утверждённый итог.`)
+}
+
+async function classroom(base, mailDir, teacherPassword, useMira) {
   const teacher = actor(base)
   const student = actor(base)
   const name = 'sg' + randomBytes(5).toString('hex')
@@ -67,6 +97,10 @@ async function classroom(base, mailDir, teacherPassword) {
   assert.equal((await student('GET', task, 200)).assignment.title, 'Сложение')
 
   const send = task + '/submissions'
+  if (useMira) {
+    await checkMiraDraft(teacher, student, send)
+    return
+  }
   const attempts = await Promise.all([examplePDF(4), examplePDF(5)].map(async pdf => {
     const response = await student('POST', send, undefined, submissionForm(pdf))
     return { pdf, status: response.status, receipt: await response.json() }
@@ -105,6 +139,8 @@ async function classroom(base, mailDir, teacherPassword) {
 }
 
 if (!process.argv[2]) throw new Error('Передайте путь к собранному исполняемому файлу Scan Grader.')
+const useMira = process.argv[3] === '--apimira'
+if (useMira && !process.env.APIMIRA_KEY?.trim()) throw new Error('Для прогона APIMira нужен APIMIRA_KEY.')
 await withService(process.argv[2], async ({ base, dataDir, teacherPassword }) => {
-  await classroom(base, join(dataDir, 'mail'), teacherPassword)
-})
+  await classroom(base, join(dataDir, 'mail'), teacherPassword, useMira)
+}, useMira ? { apimiraKey: process.env.APIMIRA_KEY, apimiraModel: process.env.APIMIRA_MODEL } : {})

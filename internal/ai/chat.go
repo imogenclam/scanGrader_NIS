@@ -13,9 +13,14 @@ type ChatClient struct {
 	HTTP                   *http.Client
 }
 
-func (c *ChatClient) chat(ctx context.Context, model string, messages []map[string]string, maxTokens int) (string, error) {
+type chatMessage struct {
+	Role    string `json:"role"`
+	Content any    `json:"content"`
+}
+
+func (c *ChatClient) chat(ctx context.Context, messages []chatMessage, maxTokens int) (string, error) {
 	body, err := json.Marshal(map[string]any{
-		"model":       model,
+		"model":       c.Model,
 		"temperature": 0,
 		"max_tokens":  maxTokens,
 		"messages":    messages,
@@ -34,7 +39,8 @@ func (c *ChatClient) chat(ctx context.Context, model string, messages []map[stri
 	}
 	var env struct {
 		Choices []struct {
-			Message struct {
+			FinishReason string `json:"finish_reason"`
+			Message      struct {
 				Content string `json:"content"`
 			} `json:"message"`
 		} `json:"choices"`
@@ -42,7 +48,7 @@ func (c *ChatClient) chat(ctx context.Context, model string, messages []map[stri
 	if err := json.Unmarshal(data, &env); err != nil {
 		return "", errInvalidReply
 	}
-	if len(env.Choices) == 0 {
+	if len(env.Choices) == 0 || (env.Choices[0].FinishReason != "" && env.Choices[0].FinishReason != "stop") {
 		return "", errInvalidReply
 	}
 	return env.Choices[0].Message.Content, nil

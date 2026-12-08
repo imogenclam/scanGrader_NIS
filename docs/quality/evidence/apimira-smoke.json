@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-08",
+  "provider": "APIMira",
+  "model": "anthropic/claude-sonnet-4.6",
+  "fixture": "tests/fixture.mjs#examplePDF(4)",
+  "pdf_sha256": "6dc2ff9e2e7b9a3b422fd1808a743d73ca692dd0bd4795610f284082aa7ccb73",
+  "pages": 1,
+  "api_calls": 2,
+  "ocr": {
+    "http_status": 200,
+    "transcript": "$$2 + 2 = 4$$",
+    "usage": {
+      "prompt_tokens": 14437,
+      "completion_tokens": 442,
+      "total_tokens": 14879
+    }
+  },
+  "grading": {
+    "http_status": 200,
+    "grades": [
+      {
+        "number": 1,
+        "score": 1,
+        "comment": "Верно."
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2669,
+      "completion_tokens": 25,
+      "total_tokens": 2694
+    }
+  },
+  "student_received_approved_result": true
+}
