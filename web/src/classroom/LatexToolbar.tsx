@@ -126,13 +126,11 @@ export function LatexToolbar({ targetRef }: { targetRef: LatexTargetRef }) {
       insert = '$' + insert + '$'
       if (cb > 0) cb += 1
     }
-    const next = ta.value.substring(0, start) + insert + ta.value.substring(end)
-    target.setValue(next)
+    ta.setRangeText(insert, start, end, 'end')
     const pos = start + insert.length - cb
-    requestAnimationFrame(() => {
-      ta.focus()
-      ta.setSelectionRange(pos, pos)
-    })
+    ta.focus()
+    ta.setSelectionRange(pos, pos)
+    target.setValue(ta.value)
   }
 
   return (

@@ -10,8 +10,17 @@ export async function checkAssignmentEditor(page) {
   await page.getByText('Предпросмотр', { exact: true }).waitFor()
   await field.fill('$xy$')
   await field.evaluate(el => el.setSelectionRange(2, 2))
-  await page.getByTitle('Дробь', { exact: true }).click()
+  const selected = await page.getByTitle('Дробь', { exact: true }).evaluate(async button => {
+    const input = document.activeElement
+    if (!(input instanceof HTMLTextAreaElement)) throw new Error('Поле условия потеряло фокус')
+    button.click()
+    await Promise.resolve()
+    input.select()
+    await new Promise(resolve => requestAnimationFrame(resolve))
+    return input.value.slice(input.selectionStart, input.selectionEnd)
+  })
   assert.equal(await field.inputValue(), '$x\\frac{}{}y$')
+  assert.equal(selected, '$x\\frac{}{}y$')
   await field.fill('текст')
   await field.evaluate(el => el.setSelectionRange(0, el.value.length))
   await page.getByRole('button', { name: 'Ж', exact: true }).click()
