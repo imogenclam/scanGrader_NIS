@@ -5,8 +5,22 @@ import (
 	"math"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"testing"
 )
+
+func TestPDFHelperForwardsCoverageDirectory(t *testing.T) {
+	dir := t.TempDir()
+	t.Setenv("GOCOVERDIR", dir)
+	t.Setenv("SG_SMTP_PASSWORD", "test-only")
+	env := helperEnv("check")
+	if !slices.Contains(env, "GOCOVERDIR="+dir) {
+		t.Fatal("PDF-помощник не получил каталог профиля покрытия")
+	}
+	if slices.Contains(env, "SG_SMTP_PASSWORD=test-only") {
+		t.Fatal("PDF-помощник получил конфигурацию почты")
+	}
+}
 
 func TestPDFHelperRequiresLocalNames(t *testing.T) {
 	path := assignmentScan(t, studentScan(t, true))

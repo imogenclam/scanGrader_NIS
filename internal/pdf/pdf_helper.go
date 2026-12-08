@@ -35,7 +35,7 @@ var pdfHelperMem uint32 = 1536 << 20
 var helperSlots = make(chan struct{}, 2)
 
 // помощнику — только это, без ключей и паролей из окружения сервера
-var helperEnvKeys = map[string]bool{"PATH": true, "TMPDIR": true, "TMP": true, "TEMP": true, "SYSTEMROOT": true}
+var helperEnvKeys = map[string]bool{"PATH": true, "TMPDIR": true, "TMP": true, "TEMP": true, "SYSTEMROOT": true, "GOCOVERDIR": true}
 
 // бинарь без ServePDFHelper в начале main запускал бы сам себя по кругу
 var helperServed atomic.Bool
