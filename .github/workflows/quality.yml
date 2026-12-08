@@ -1,0 +1,163 @@
+name: Quality
+on:
+  workflow_call:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  lines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            ci/quality/package-lock.json
+      - name: Install PDF renderer
+        run: |
+          if ! command -v gs && ! command -v pdftoppm; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Test application and enforce line thresholds
+        run: bash ci/quality/run.sh
+      - name: Report functions for complexity review
+        if: always()
+        run: |
+          mkdir -p test-results/quality
+          go install github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0
+          node ci/quality/complexity.mjs test-results/quality/complexity.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: line-coverage-${{ github.event.pull_request.head.sha || github.sha }}
+          path: test-results/quality/
+          if-no-files-found: error
+
+  sast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Scan Go, React and TypeScript
+        run: |
+          mkdir -p test-results/sast
+          docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.99.0 \
+            semgrep scan --config=p/golang --config=p/typescript --config=p/react \
+            --metrics=off --strict --error --json --output=test-results/sast/semgrep.json \
+            cmd internal web/src web/public/assets web/assets.go
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sast-${{ github.event.pull_request.head.sha || github.sha }}
+          path: test-results/sast/
+          if-no-files-found: error
+
+  go-sast:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build assets for Go embed
+        run: |
+          npm --prefix web ci --no-audit --no-fund
+          npm --prefix web run build
+      - name: Examine Go code and enforce HIGH gate
+        run: |
+          mkdir -p test-results/go-sast
+          go install github.com/securego/gosec/v2/cmd/gosec@v2.26.1
+          gosec -no-fail -fmt=json -out="$RUNNER_TEMP/gosec.json" ./cmd/... ./internal/... ./web
+          python3 ci/quality/sast_summary.py "$RUNNER_TEMP/gosec.json" test-results/go-sast/findings.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: go-sast-${{ github.event.pull_request.head.sha || github.sha }}
+          path: test-results/go-sast/
+          if-no-files-found: error
+
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install Trivy
+        run: bash ci/install-trivy.sh
+      - name: Scan dependency manifests
+        run: |
+          mkdir -p test-results/dependencies
+          trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 \
+            --format json --output test-results/dependencies/lockfiles.json .
+      - name: Scan vendored JavaScript
+        if: always()
+        run: |
+          mkdir -p test-results/dependencies
+          python3 ci/quality/vendor.py test-results/dependencies/vendor.cdx.json
+          trivy sbom --severity HIGH,CRITICAL --exit-code 1 --format json \
+            --output test-results/dependencies/vendor.json test-results/dependencies/vendor.cdx.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependencies-${{ github.event.pull_request.head.sha || github.sha }}
+          path: test-results/dependencies/
+          if-no-files-found: error
+
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install Trivy
+        run: bash ci/install-trivy.sh
+      - name: Build the runtime image
+        run: |
+          mkdir -p test-results/image
+          docker build --tag "scangrader:$SOURCE_SHA" . |& tee test-results/image/build.txt
+          docker image inspect --format '{{.Id}}' "scangrader:$SOURCE_SHA" > test-results/image/id.txt
+      - name: Render a sample PDF inside the image
+        run: |
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,mode=1777 \
+            -e XDG_CACHE_HOME=/tmp/cache \
+            --mount "type=bind,src=$PWD/internal/ai/testdata,dst=/fixtures,readonly" \
+            --entrypoint sh "scangrader:$SOURCE_SHA" -ec '
+              test -n "$(fc-list :lang=ru family)"
+              gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=jpeggray -r150 \
+                -sOutputFile=/tmp/page-%d.jpg /fixtures/addition.pdf
+              test -s /tmp/page-1.jpg'
+      - name: Scan the runtime image
+        run: |
+          trivy image --severity HIGH,CRITICAL --scanners vuln --exit-code 1 --format json \
+            --output test-results/image/image-security.json "scangrader:$SOURCE_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-image-${{ github.event.pull_request.head.sha || github.sha }}
+          path: test-results/image/
+          if-no-files-found: error

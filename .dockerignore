@@ -1,8 +1,8 @@
 .git
+.github
 .env
 data
-scangrader
-scangrader.exe
-**/__pycache__
-test-results
-coverage.out
+bin
+web/node_modules
+web/dist
+docs

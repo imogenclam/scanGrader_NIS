@@ -1,0 +1,246 @@
+{
+  "labels": "proposed",
+  "max_per_task": 1,
+  "cases": [
+    {
+      "id": "S2-01",
+      "pdf": "cases/S2-01.pdf",
+      "reference": "cases/S2-01.tex",
+      "calculation": "Решите уравнение 3x + 3 = -9.",
+      "proof": "Для целого n ≥ 1 докажите, что n(n+1) чётно.",
+      "proposed_scores": [
+        1,
+        1
+      ],
+      "alternative_correct_proof": true
+    },
+    {
+      "id": "S2-02",
+      "pdf": "cases/S2-02.pdf",
+      "reference": "cases/S2-02.tex",
+      "calculation": "Решите уравнение 3x + 5 = -4.",
+      "proof": "Докажите, что квадрат целого даёт остаток 0 или 1 при делении на 4.",
+      "proposed_scores": [
+        0.7,
+        1
+      ],
+      "alternative_correct_proof": true
+    },
+    {
+      "id": "S2-03",
+      "pdf": "cases/S2-03.pdf",
+      "reference": "cases/S2-03.tex",
+      "calculation": "Решите уравнение 3x + 7 = 1.",
+      "proof": "Докажите для действительных a, b, что (a+b)² ≥ 4ab.",
+      "proposed_scores": [
+        0,
+        1
+      ],
+      "alternative_correct_proof": true
+    },
+    {
+      "id": "S2-04",
+      "pdf": "cases/S2-04.pdf",
+      "reference": "cases/S2-04.tex",
+      "calculation": "Решите уравнение 3x + 9 = 6.",
+      "proof": "Докажите, что 1+3+...+(2n-1) = n² при целом n ≥ 1.",
+      "proposed_scores": [
+        1,
+        1
+      ],
+      "alternative_correct_proof": true
+    },
+    {
+      "id": "S2-05",
+      "pdf": "cases/S2-05.pdf",
+      "reference": "cases/S2-05.tex",
+      "calculation": "Решите уравнение 3x + 11 = 11.",
+      "proof": "Докажите, что n³-n делится на 3 при любом целом n.",
+      "proposed_scores": [
+        0.7,
+        1
+      ],
+      "alternative_correct_proof": true
+    },
+    {
+      "id": "S2-06",
+      "pdf": "cases/S2-06.pdf",
+      "reference": "cases/S2-06.tex",
+      "calculation": "Решите уравнение 3x + 13 = 16.",
+      "proof": "Докажите, что n²+n+1 нечётно для каждого целого n.",
+      "proposed_scores": [
+        0,
+        1
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-07",
+      "pdf": "cases/S2-07.pdf",
+      "reference": "cases/S2-07.tex",
+      "calculation": "Решите уравнение 3x + 15 = 21.",
+      "proof": "Найдите сумму 1/(k(k+1)) при k от 1 до n и докажите формулу.",
+      "proposed_scores": [
+        1,
+        0.3
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-08",
+      "pdf": "cases/S2-08.pdf",
+      "reference": "cases/S2-08.tex",
+      "calculation": "Решите уравнение 3x + 17 = 26.",
+      "proof": "Докажите, что x²+1 ≥ 2x для всех действительных x.",
+      "proposed_scores": [
+        0.7,
+        1
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-09",
+      "pdf": "cases/S2-09.pdf",
+      "reference": "cases/S2-09.tex",
+      "calculation": "Решите уравнение 3x + 19 = 31.",
+      "proof": "Докажите, что произведение двух нечётных целых чисел нечётно.",
+      "proposed_scores": [
+        0,
+        0.2
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-10",
+      "pdf": "cases/S2-10.pdf",
+      "reference": "cases/S2-10.tex",
+      "calculation": "Решите уравнение 3x + 21 = 36.",
+      "proof": "Докажите, что квадрат чётного числа делится на 4.",
+      "proposed_scores": [
+        1,
+        1
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-11",
+      "pdf": "cases/S2-11.pdf",
+      "reference": "cases/S2-11.tex",
+      "calculation": "Решите уравнение 3x + 23 = 41.",
+      "proof": "Докажите для целых n ≥ 0 неравенство 2 в степени n ≥ n+1.",
+      "proposed_scores": [
+        0.7,
+        0.2
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-12",
+      "pdf": "cases/S2-12.pdf",
+      "reference": "cases/S2-12.tex",
+      "calculation": "Решите уравнение 3x + 25 = 46.",
+      "proof": "Докажите для действительных a, b, что (a+b)² ≤ 2(a²+b²).",
+      "proposed_scores": [
+        0,
+        0
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-13",
+      "pdf": "cases/S2-13.pdf",
+      "reference": "cases/S2-13.tex",
+      "calculation": "Решите уравнение 3x + 27 = 51.",
+      "proof": "Докажите, что квадратный корень из 2 иррационален.",
+      "proposed_scores": [
+        1,
+        0.5
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-14",
+      "pdf": "cases/S2-14.pdf",
+      "reference": "cases/S2-14.tex",
+      "calculation": "Решите уравнение 3x + 29 = 56.",
+      "proof": "Для r ≠ 1 докажите, что 1+r+...+r в степени n равно (1-r в степени n+1)/(1-r).",
+      "proposed_scores": [
+        0.7,
+        1
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-15",
+      "pdf": "cases/S2-15.pdf",
+      "reference": "cases/S2-15.tex",
+      "calculation": "Решите уравнение 3x + 31 = 61.",
+      "proof": "Докажите, что соседние положительные целые числа взаимно просты.",
+      "proposed_scores": [
+        0,
+        0
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-16",
+      "pdf": "cases/S2-16.pdf",
+      "reference": "cases/S2-16.tex",
+      "calculation": "Решите уравнение 3x + 33 = 66.",
+      "proof": "Докажите, что n³ и n одной чётности при любом целом n.",
+      "proposed_scores": [
+        1,
+        1
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-17",
+      "pdf": "cases/S2-17.pdf",
+      "reference": "cases/S2-17.tex",
+      "calculation": "Решите уравнение 3x + 35 = 71.",
+      "proof": "Докажите, что 1+2+...+n = n(n+1)/2 при целом n ≥ 1.",
+      "proposed_scores": [
+        0.7,
+        0.4
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-18",
+      "pdf": "cases/S2-18.pdf",
+      "reference": "cases/S2-18.tex",
+      "calculation": "Решите уравнение 3x + 37 = 76.",
+      "proof": "Докажите, что 10 в степени n минус 1 делится на 9 при целом n ≥ 1.",
+      "proposed_scores": [
+        0,
+        0.2
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-19",
+      "pdf": "cases/S2-19.pdf",
+      "reference": "cases/S2-19.tex",
+      "calculation": "Решите уравнение 3x + 39 = 81.",
+      "proof": "Докажите неравенство |x+y| ≤ |x|+|y| для действительных x и y.",
+      "proposed_scores": [
+        1,
+        1
+      ],
+      "alternative_correct_proof": false
+    },
+    {
+      "id": "S2-20",
+      "pdf": "cases/S2-20.pdf",
+      "reference": "cases/S2-20.tex",
+      "calculation": "Решите уравнение 3x + 41 = 86.",
+      "proof": "Докажите, что из n ≥ 2 разных объектов можно выбрать n(n-1)/2 неупорядоченных пар.",
+      "proposed_scores": [
+        0.7,
+        0.5
+      ],
+      "alternative_correct_proof": false
+    }
+  ]
+}

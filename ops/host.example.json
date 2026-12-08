@@ -1,0 +1,11 @@
+{
+  "name": "scangrader-test",
+  "repository": "ghcr.io/your-org/scan-grader",
+  "port": 8080,
+  "state_dir": "/var/lib/scangrader-control",
+  "backup_dir": "/mnt/scangrader-backups",
+  "require_backup_mount": true,
+  "ready_file": "/run/scangrader-gate/ready",
+  "env_file": "/etc/scangrader/app.env",
+  "canary_file": null
+}

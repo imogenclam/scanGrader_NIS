@@ -1,0 +1,53 @@
+{
+  "threshold": 15,
+  "functions": [
+    {
+      "source": "web/src/features/annotate/ReviewPanel.tsx",
+      "line": 26,
+      "function": "ReviewPanel",
+      "complexity": 23
+    },
+    {
+      "source": "web/src/classroom/format-text.ts",
+      "line": 52,
+      "function": "splitMath",
+      "complexity": 22
+    },
+    {
+      "source": "internal/server/assignments.go",
+      "line": 96,
+      "function": "(*App).publish",
+      "complexity": 20
+    },
+    {
+      "source": "internal/email/smtp.go",
+      "line": 15,
+      "function": "sendMail",
+      "complexity": 18
+    },
+    {
+      "source": "internal/pdf/pdf_check.go",
+      "line": 251,
+      "function": "parseReport",
+      "complexity": 16
+    },
+    {
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": 168,
+      "function": "shrinkImageObject",
+      "complexity": 16
+    },
+    {
+      "source": "internal/server/auth.go",
+      "line": 173,
+      "function": "(*App).prepareRegistration",
+      "complexity": 16
+    },
+    {
+      "source": "internal/server/submissions.go",
+      "line": 110,
+      "function": "(*App).permittedSubmission",
+      "complexity": 16
+    }
+  ]
+}

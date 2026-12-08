@@ -1,15 +1,27 @@
-FROM golang:1.26.11-bookworm@sha256:4ebd099cae89439fff17af404a9c724079d439b4d92178819318735312ee9eb3 AS build
+FROM node:24-bookworm-slim AS frontend
+WORKDIR /src/web
+COPY web/package*.json ./
+RUN npm ci --no-audit --no-fund
+COPY web/ ./
+RUN npm test && npm run build
+
+FROM golang:1.26.11-bookworm AS backend
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
-COPY src/ ./src/
-RUN CGO_ENABLED=0 go build -mod=readonly -trimpath -o /out/scangrader ./src/cmd/scangrader
+COPY cmd/ ./cmd/
+COPY internal/ ./internal/
+COPY web/assets.go ./web/
+COPY --from=frontend /src/web/dist ./web/dist
+RUN CGO_ENABLED=0 go build -trimpath -o /out/scangrader ./cmd/server
 
-FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
-RUN mkdir /data && chown 10001:10001 /data && chmod 0700 /data
-COPY --from=build /out/scangrader /usr/local/bin/scangrader
-USER 10001:10001
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+RUN apk add --no-cache ca-certificates font-dejavu ghostscript \
+    && addgroup -S -g 10001 scangrader \
+    && adduser -S -D -u 10001 -G scangrader scangrader \
+    && install -d -o scangrader -g scangrader /data
+COPY --from=backend /out/scangrader /usr/local/bin/scangrader
+USER scangrader
 ENV SG_ADDR=:8080 SG_DATA_DIR=/data
 EXPOSE 8080
-HEALTHCHECK --interval=3s --timeout=2s --start-period=3s --retries=10 CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
 ENTRYPOINT ["scangrader"]

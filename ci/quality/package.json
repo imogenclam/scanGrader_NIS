@@ -1,0 +1,9 @@
+{
+  "name": "scan-grader-quality",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@bcoe/v8-coverage": "1.0.2",
+    "ast-v8-to-istanbul": "0.3.12"
+  }
+}

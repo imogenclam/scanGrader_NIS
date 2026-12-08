@@ -1,0 +1,336 @@
+{
+  "version": "v2.26.1",
+  "statistics": {
+    "files": 46,
+    "lines": 4733,
+    "nosec": 0,
+    "found": 40
+  },
+  "severity": {
+    "HIGH": 7,
+    "LOW": 23,
+    "MEDIUM": 10
+  },
+  "findings": [
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/account/password.go",
+      "line": "45",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G304",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/ai/ocr.go",
+      "line": "38",
+      "description": "Potential file inclusion via variable"
+    },
+    {
+      "rule": "G304",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/ai/transcript_cache.go",
+      "line": "23",
+      "description": "Potential file inclusion via variable"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/ai/transcript_cache.go",
+      "line": "29",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G304",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/ai/transcript_cache.go",
+      "line": "37",
+      "description": "Potential file inclusion via variable"
+    },
+    {
+      "rule": "G304",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_check.go",
+      "line": "55",
+      "description": "Potential file inclusion via variable"
+    },
+    {
+      "rule": "G703",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_check.go",
+      "line": "55",
+      "description": "Path traversal via taint analysis"
+    },
+    {
+      "rule": "G115",
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "source": "internal/pdf/pdf_helper.go",
+      "line": "78",
+      "description": "integer overflow conversion uint64 -> int64"
+    },
+    {
+      "rule": "G204",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_helper_other.go",
+      "line": "19",
+      "description": "Subprocess launched with variable"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "88",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "89",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G304",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "103",
+      "description": "Potential file inclusion via variable"
+    },
+    {
+      "rule": "G703",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "103",
+      "description": "Path traversal via taint analysis"
+    },
+    {
+      "rule": "G703",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "144",
+      "description": "Path traversal via taint analysis"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "145",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G703",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "145",
+      "description": "Path traversal via taint analysis"
+    },
+    {
+      "rule": "G703",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "149",
+      "description": "Path traversal via taint analysis"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "150",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G703",
+      "severity": "HIGH",
+      "confidence": "HIGH",
+      "source": "internal/pdf/pdf_shrink.go",
+      "line": "150",
+      "description": "Path traversal via taint analysis"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/pdf/render.go",
+      "line": "73",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G204",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/pdf/render.go",
+      "line": "90",
+      "description": "Subprocess launched with variable"
+    },
+    {
+      "rule": "G204",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/pdf/render.go",
+      "line": "92",
+      "description": "Subprocess launched with variable"
+    },
+    {
+      "rule": "G120",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/server/assignments.go",
+      "line": "54",
+      "description": "Unbounded form parsing in HTTP handlers can cause memory exhaustion"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/assignments.go",
+      "line": "91",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/assignments.go",
+      "line": "146",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/assignments.go",
+      "line": "153",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/auth.go",
+      "line": "182",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/auth.go",
+      "line": "194",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/auth.go",
+      "line": "200",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/auth.go",
+      "line": "209",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/auth.go",
+      "line": "218",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/server.go",
+      "line": "53",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/server.go",
+      "line": "71",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/server.go",
+      "line": "84",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/submissions.go",
+      "line": "88",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G124",
+      "severity": "MEDIUM",
+      "confidence": "HIGH",
+      "source": "internal/server/users.go",
+      "line": "56",
+      "description": "http.Cookie missing or has insecure Secure, HttpOnly, or SameSite attribute"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/storage/sqlite.go",
+      "line": "25",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/storage/sqlite.go",
+      "line": "38",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/storage/sqlite.go",
+      "line": "48",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/storage/sqlite.go",
+      "line": "49",
+      "description": "Errors unhandled"
+    }
+  ]
+}
