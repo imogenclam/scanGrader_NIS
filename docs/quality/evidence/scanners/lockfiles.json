@@ -1,0 +1,3526 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a265a5-5eeb-7708-b83a-acffce862e98",
+  "CreatedAt": "2026-12-11T18:07:46.2834608+03:00",
+  "ArtifactID": "sha256:88298e0c279ec50208c73fff7dfd9625218f5eb0f623f8477abfa11b3c4490c8",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "RepoURL": "https://github.com/imogenclam/scanGrader_NIS.git",
+    "Branch": "prepare/kt-4",
+    "Commit": "439488e45752fc951764adfce54fd30869b34bbd",
+    "CommitMsg": "Merge pull request #4 from imogenclam/prepare/kt-3\n\nКТ-3. Проверка письменных работ по математике",
+    "Author": "Alina Lisianskaia <149182025+kurabier@users.noreply.github.com>",
+    "Committer": "GitHub <noreply@github.com>"
+  },
+  "Results": [
+    {
+      "Target": "ci/quality/package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Packages": [
+        {
+          "ID": "@bcoe/v8-coverage@1.0.2",
+          "Name": "@bcoe/v8-coverage",
+          "Identifier": {
+            "PURL": "pkg:npm/%40bcoe/v8-coverage@1.0.2",
+            "UID": "9ab63501f8f3984a"
+          },
+          "Version": "1.0.2",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 15,
+              "EndLine": 22
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "ast-v8-to-istanbul@0.3.12",
+          "Name": "ast-v8-to-istanbul",
+          "Identifier": {
+            "PURL": "pkg:npm/ast-v8-to-istanbul@0.3.12",
+            "UID": "79fc58d62caf0e7"
+          },
+          "Version": "0.3.12",
+          "Relationship": "direct",
+          "DependsOn": [
+            "@jridgewell/trace-mapping@0.3.31",
+            "estree-walker@3.0.3",
+            "js-tokens@10.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 23,
+              "EndLine": 32
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@jridgewell/resolve-uri@3.1.2",
+          "Name": "@jridgewell/resolve-uri",
+          "Identifier": {
+            "PURL": "pkg:npm/%40jridgewell/resolve-uri@3.1.2",
+            "UID": "a4415e2f6bfe94e5"
+          },
+          "Version": "3.1.2",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 42,
+              "EndLine": 49
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@jridgewell/sourcemap-codec@1.5.5",
+          "Name": "@jridgewell/sourcemap-codec",
+          "Identifier": {
+            "PURL": "pkg:npm/%40jridgewell/sourcemap-codec@1.5.5",
+            "UID": "ee96af34a54fd986"
+          },
+          "Version": "1.5.5",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 50,
+              "EndLine": 54
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@jridgewell/trace-mapping@0.3.31",
+          "Name": "@jridgewell/trace-mapping",
+          "Identifier": {
+            "PURL": "pkg:npm/%40jridgewell/trace-mapping@0.3.31",
+            "UID": "64e4c620ab843230"
+          },
+          "Version": "0.3.31",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@jridgewell/resolve-uri@3.1.2",
+            "@jridgewell/sourcemap-codec@1.5.5"
+          ],
+          "Locations": [
+            {
+              "StartLine": 33,
+              "EndLine": 41
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/estree@1.0.9",
+          "Name": "@types/estree",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/estree@1.0.9",
+            "UID": "da45ce1505638583"
+          },
+          "Version": "1.0.9",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 68,
+              "EndLine": 72
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "estree-walker@3.0.3",
+          "Name": "estree-walker",
+          "Identifier": {
+            "PURL": "pkg:npm/estree-walker@3.0.3",
+            "UID": "445bec71b2ff4569"
+          },
+          "Version": "3.0.3",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/estree@1.0.9"
+          ],
+          "Locations": [
+            {
+              "StartLine": 55,
+              "EndLine": 62
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "js-tokens@10.0.0",
+          "Name": "js-tokens",
+          "Identifier": {
+            "PURL": "pkg:npm/js-tokens@10.0.0",
+            "UID": "c4356af671379d19"
+          },
+          "Version": "10.0.0",
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 63,
+              "EndLine": 67
+            }
+          ],
+          "AnalyzedBy": "npm"
+        }
+      ]
+    },
+    {
+      "Target": "go.mod",
+      "Class": "lang-pkgs",
+      "Type": "gomod",
+      "Packages": [
+        {
+          "ID": "scangrader",
+          "Name": "scangrader",
+          "Identifier": {
+            "PURL": "pkg:golang/scangrader",
+            "UID": "e061003626f5de6b"
+          },
+          "Relationship": "root",
+          "DependsOn": [
+            "github.com/joho/godotenv@v1.5.1",
+            "github.com/pdfcpu/pdfcpu@v0.11.1",
+            "golang.org/x/crypto@v0.58.0",
+            "golang.org/x/image@v0.46.0",
+            "golang.org/x/sys@v0.49.0",
+            "modernc.org/sqlite@v1.53.0"
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/joho/godotenv@v1.5.1",
+          "Name": "github.com/joho/godotenv",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/joho/godotenv@v1.5.1",
+            "UID": "e12386a4e74eb37d"
+          },
+          "Version": "v1.5.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Digests": [
+            {
+              "Digest": "sha256:ede2cbffe1d118b63495dcdf18c79091beef31dd1ab3809f62f515ccbab0d0dd",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/pdfcpu/pdfcpu@v0.11.1",
+          "Name": "github.com/pdfcpu/pdfcpu",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pdfcpu/pdfcpu@v0.11.1",
+            "UID": "dab7bcac36f1c045"
+          },
+          "Version": "v0.11.1",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "github.com/hhrutter/lzw@v1.0.0",
+            "github.com/hhrutter/pkcs7@v0.2.0",
+            "github.com/hhrutter/tiff@v1.0.2",
+            "github.com/mattn/go-runewidth@v0.0.19",
+            "github.com/pkg/errors@v0.9.1",
+            "golang.org/x/crypto@v0.58.0",
+            "golang.org/x/image@v0.46.0",
+            "golang.org/x/text@v0.43.0",
+            "gopkg.in/yaml.v2@v2.4.0"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:86d1c14a4187e6330a582e9ed2c8a10456dc299f2f1b533aedcf3f749c618dab",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "golang.org/x/crypto@v0.58.0",
+          "Name": "golang.org/x/crypto",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/crypto@v0.58.0",
+            "UID": "19af31b5dde1a495"
+          },
+          "Version": "v0.58.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "golang.org/x/sys@v0.49.0"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:08e9182ebe24ee70c8e2be90b4c30bd807f3788b30587009b612d2e8afccff9e",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "golang.org/x/image@v0.46.0",
+          "Name": "golang.org/x/image",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/image@v0.46.0",
+            "UID": "49990f085c63955f"
+          },
+          "Version": "v0.46.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "golang.org/x/sys@v0.49.0",
+            "golang.org/x/text@v0.43.0"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:6f5fa8623d096e9e8ae4c0d3e22e3f799a58964dd5f122618432a1e8b0470324",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "golang.org/x/sys@v0.49.0",
+          "Name": "golang.org/x/sys",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/sys@v0.49.0",
+            "UID": "48bc125b9d788536"
+          },
+          "Version": "v0.49.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Relationship": "direct",
+          "Digests": [
+            {
+              "Digest": "sha256:5dbce481824776a87ff26d94bb45bf750bfc9e4b71c780451e9d4cd2044e4d70",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "modernc.org/sqlite@v1.53.0",
+          "Name": "modernc.org/sqlite",
+          "Identifier": {
+            "PURL": "pkg:golang/modernc.org/sqlite@v1.53.0",
+            "UID": "289998c6f8ad1602"
+          },
+          "Version": "v1.53.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "golang.org/x/sys@v0.49.0",
+            "modernc.org/libc@v1.73.4",
+            "modernc.org/mathutil@v1.7.1"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:db4586f0df6ae238bf744a86938ba223473a38f8d278b4cd606142737fbb7353",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/clipperhouse/uax29/v2@v2.2.0",
+          "Name": "github.com/clipperhouse/uax29/v2",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/clipperhouse/uax29/v2@v2.2.0",
+            "UID": "41684e33dd90355"
+          },
+          "Version": "v2.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:0a1c082a740dde4719b5e4d73206f5c33b5281a53e65e9a481676887082cf2d6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/dustin/go-humanize@v1.0.1",
+          "Name": "github.com/dustin/go-humanize",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/dustin/go-humanize@v1.0.1",
+            "UID": "16b1345a2e24e5eb"
+          },
+          "Version": "v1.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:1b392163b4f954d8449301f43d52608f3f9f5f5ae106b47ba514f79839297826",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/google/uuid@v1.6.0",
+          "Name": "github.com/google/uuid",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/google/uuid@v1.6.0",
+            "UID": "5cb04f4c9159a715"
+          },
+          "Version": "v1.6.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:348bda24330eb231c0f27d630212d2833ac0cf2d4782bfa136b6f9edefbde05d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/hhrutter/lzw@v1.0.0",
+          "Name": "github.com/hhrutter/lzw",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/hhrutter/lzw@v1.0.0",
+            "UID": "1f97823d56ad5739"
+          },
+          "Version": "v1.0.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:95a2fcf4b969f3a5b7ad1b3cdcbbca6f0611c7a20d13c8039f45cd6f5a17b66d",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/hhrutter/pkcs7@v0.2.0",
+          "Name": "github.com/hhrutter/pkcs7",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/hhrutter/pkcs7@v0.2.0",
+            "UID": "a5341c4cd8306251"
+          },
+          "Version": "v0.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:8b81cdd9731b190a594672812ec5303b7752724ce05f5e364cda98fca7d783e2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/hhrutter/tiff@v1.0.2",
+          "Name": "github.com/hhrutter/tiff",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/hhrutter/tiff@v1.0.2",
+            "UID": "d45496bc6c31ef04"
+          },
+          "Version": "v1.0.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/hhrutter/lzw@v1.0.0",
+            "golang.org/x/image@v0.46.0"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:ec7dc5410a4abbf8b959a4828680f59e725b1b1e0cc54e5394daaaa71c39e73f",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/mattn/go-isatty@v0.0.20",
+          "Name": "github.com/mattn/go-isatty",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-isatty@v0.0.20",
+            "UID": "bd2d821c27840d"
+          },
+          "Version": "v0.0.20",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "golang.org/x/sys@v0.49.0"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:c5f0f4883b842a70e4974deae258a607ebc7f86c4b12d2ff8dbe315494965846",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/mattn/go-runewidth@v0.0.19",
+          "Name": "github.com/mattn/go-runewidth",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/mattn/go-runewidth@v0.0.19",
+            "UID": "138a93e7ab571456"
+          },
+          "Version": "v0.0.19",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/clipperhouse/uax29/v2@v2.2.0"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:bfef8986a62766ebb98d22ab93d45b805e6fe021948ea45f066d396f21462ddc",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/ncruces/go-strftime@v1.0.0",
+          "Name": "github.com/ncruces/go-strftime",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/ncruces/go-strftime@v1.0.0",
+            "UID": "1f58030a84e26651"
+          },
+          "Version": "v1.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:1cc169f262c24cfa77e3533f667038a9a7fb665b1b4dcfa68998c22ce140c3bc",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/pkg/errors@v0.9.1",
+          "Name": "github.com/pkg/errors",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/pkg/errors@v0.9.1",
+            "UID": "890d3fcb3a1ca813"
+          },
+          "Version": "v0.9.1",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:14404bc75cd2db5e28c298f2eeab017a2c5b51192e850030acae54c0b193c2de",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec",
+          "Name": "github.com/remyoudompheng/bigfft",
+          "Identifier": {
+            "PURL": "pkg:golang/github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec",
+            "UID": "4d4fe6906354039"
+          },
+          "Version": "v0.0.0-20230129092748-24d4a6f8daec",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:5b4f4854973de2272ae0d8d8ddc95becb93c3b5a89f01741105f33d226d4d2b1",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "golang.org/x/text@v0.43.0",
+          "Name": "golang.org/x/text",
+          "Identifier": {
+            "PURL": "pkg:golang/golang.org/x/text@v0.43.0",
+            "UID": "811cf20dbe9a581a"
+          },
+          "Version": "v0.43.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:d508afae587002c9cc39caa039d97d9b2eecf4ec9997c3b9fd41944c9557a167",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "gopkg.in/yaml.v2@v2.4.0",
+          "Name": "gopkg.in/yaml.v2",
+          "Identifier": {
+            "PURL": "pkg:golang/gopkg.in/yaml.v2@v2.4.0",
+            "UID": "746cbd2a8c7694b5"
+          },
+          "Version": "v2.4.0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Digests": [
+            {
+              "Digest": "sha256:0fcc60c04098ec262fc7e6369f8b01cfddc99fd251bf1762cb2a3c0937ee29a6",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "modernc.org/libc@v1.73.4",
+          "Name": "modernc.org/libc",
+          "Identifier": {
+            "PURL": "pkg:golang/modernc.org/libc@v1.73.4",
+            "UID": "5d230ddc6e6b9e30"
+          },
+          "Version": "v1.73.4",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/dustin/go-humanize@v1.0.1",
+            "github.com/google/uuid@v1.6.0",
+            "github.com/mattn/go-isatty@v0.0.20",
+            "github.com/ncruces/go-strftime@v1.0.0",
+            "golang.org/x/sys@v0.49.0",
+            "modernc.org/mathutil@v1.7.1",
+            "modernc.org/memory@v1.11.0"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:fab6b8522f27832b7c1c370ed454c33d6964021eb239d68edb202887c31d7500",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "modernc.org/mathutil@v1.7.1",
+          "Name": "modernc.org/mathutil",
+          "Identifier": {
+            "PURL": "pkg:golang/modernc.org/mathutil@v1.7.1",
+            "UID": "2787ebe79721b4e"
+          },
+          "Version": "v1.7.1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "github.com/remyoudompheng/bigfft@v0.0.0-20230129092748-24d4a6f8daec"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:18265519775a37c813a81d4c7ffbaca7563f852aa0236bc01863f88d9302c4e5",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        },
+        {
+          "ID": "modernc.org/memory@v1.11.0",
+          "Name": "modernc.org/memory",
+          "Identifier": {
+            "PURL": "pkg:golang/modernc.org/memory@v1.11.0",
+            "UID": "77a57f15999d3461"
+          },
+          "Version": "v1.11.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "golang.org/x/sys@v0.49.0",
+            "modernc.org/mathutil@v1.7.1"
+          ],
+          "Digests": [
+            {
+              "Digest": "sha256:a38402f1a310ce673008adeddd4c7f6479b014fcc4ea17f66392db911b3e85b2",
+              "Source": "go-module-h1"
+            }
+          ],
+          "AnalyzedBy": "gomod"
+        }
+      ]
+    },
+    {
+      "Target": "web/package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Packages": [
+        {
+          "ID": "@tanstack/react-query@5.101.2",
+          "Name": "@tanstack/react-query",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/react-query@5.101.2",
+            "UID": "841f68537a750166"
+          },
+          "Version": "5.101.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@tanstack/query-core@5.101.2",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3059,
+              "EndLine": 3074
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/react-router@1.170.17",
+          "Name": "@tanstack/react-router",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/react-router@1.170.17",
+            "UID": "dc5e1679b9347dd2"
+          },
+          "Version": "1.170.17",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@tanstack/history@1.162.0",
+            "@tanstack/react-store@0.9.3",
+            "@tanstack/router-core@1.171.14",
+            "isbot@5.2.3",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3075,
+              "EndLine": 3097
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/react@19.2.17",
+          "Name": "@types/react",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/react@19.2.17",
+            "UID": "ce2ab37dccbcf1cd"
+          },
+          "Version": "19.2.17",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "csstype@3.2.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3207,
+              "EndLine": 3216
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/react-dom@19.2.3",
+          "Name": "@types/react-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/react-dom@19.2.3",
+            "UID": "c6858bfe92e258bb"
+          },
+          "Version": "19.2.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/react@19.2.17"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3217,
+              "EndLine": 3226
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "class-variance-authority@0.7.1",
+          "Name": "class-variance-authority",
+          "Identifier": {
+            "PURL": "pkg:npm/class-variance-authority@0.7.1",
+            "UID": "bb537a1155ee714e"
+          },
+          "Version": "0.7.1",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "clsx@2.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3328,
+              "EndLine": 3339
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "clsx@2.1.1",
+          "Name": "clsx",
+          "Identifier": {
+            "PURL": "pkg:npm/clsx@2.1.1",
+            "UID": "4069405ac4c06b52"
+          },
+          "Version": "2.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 3340,
+              "EndLine": 3348
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "lucide-react@1.23.0",
+          "Name": "lucide-react",
+          "Identifier": {
+            "PURL": "pkg:npm/lucide-react@1.23.0",
+            "UID": "4ad55b759360094b"
+          },
+          "Version": "1.23.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3870,
+              "EndLine": 3878
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "radix-ui@1.6.1",
+          "Name": "radix-ui",
+          "Identifier": {
+            "PURL": "pkg:npm/radix-ui@1.6.1",
+            "UID": "49929ce1192d8f99"
+          },
+          "Version": "1.6.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-accessible-icon@1.1.11",
+            "@radix-ui/react-accordion@1.2.15",
+            "@radix-ui/react-alert-dialog@1.1.18",
+            "@radix-ui/react-arrow@1.1.11",
+            "@radix-ui/react-aspect-ratio@1.1.11",
+            "@radix-ui/react-avatar@1.2.1",
+            "@radix-ui/react-checkbox@1.3.6",
+            "@radix-ui/react-collapsible@1.1.15",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context-menu@2.3.2",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-dialog@1.1.18",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-dismissable-layer@1.1.14",
+            "@radix-ui/react-dropdown-menu@2.1.19",
+            "@radix-ui/react-focus-guards@1.1.4",
+            "@radix-ui/react-focus-scope@1.1.11",
+            "@radix-ui/react-form@0.1.11",
+            "@radix-ui/react-hover-card@1.1.18",
+            "@radix-ui/react-label@2.1.11",
+            "@radix-ui/react-menu@2.1.19",
+            "@radix-ui/react-menubar@1.1.19",
+            "@radix-ui/react-navigation-menu@1.2.17",
+            "@radix-ui/react-one-time-password-field@0.1.11",
+            "@radix-ui/react-password-toggle-field@0.1.6",
+            "@radix-ui/react-popover@1.1.18",
+            "@radix-ui/react-popper@1.3.2",
+            "@radix-ui/react-portal@1.1.13",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-progress@1.1.11",
+            "@radix-ui/react-radio-group@1.4.2",
+            "@radix-ui/react-roving-focus@1.1.14",
+            "@radix-ui/react-scroll-area@1.2.13",
+            "@radix-ui/react-select@2.3.2",
+            "@radix-ui/react-separator@1.1.11",
+            "@radix-ui/react-slider@1.4.2",
+            "@radix-ui/react-slot@1.3.0",
+            "@radix-ui/react-switch@1.3.2",
+            "@radix-ui/react-tabs@1.1.16",
+            "@radix-ui/react-toast@1.2.18",
+            "@radix-ui/react-toggle-group@1.1.14",
+            "@radix-ui/react-toggle@1.1.13",
+            "@radix-ui/react-toolbar@1.1.14",
+            "@radix-ui/react-tooltip@1.2.11",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-effect-event@0.0.3",
+            "@radix-ui/react-use-escape-keydown@1.1.3",
+            "@radix-ui/react-use-is-hydrated@0.1.1",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@radix-ui/react-use-size@1.1.2",
+            "@radix-ui/react-visually-hidden@1.2.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3987,
+              "EndLine": 4063
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react@19.2.7",
+          "Name": "react",
+          "Identifier": {
+            "PURL": "pkg:npm/react@19.2.7",
+            "UID": "c4364c67536cfcfc"
+          },
+          "Version": "19.2.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 4064,
+              "EndLine": 4072
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-dom@19.2.7",
+          "Name": "react-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/react-dom@19.2.7",
+            "UID": "7099e92f3bbcf93f"
+          },
+          "Version": "19.2.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react@19.2.7",
+            "scheduler@0.27.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4073,
+              "EndLine": 4084
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "sonner@2.0.7",
+          "Name": "sonner",
+          "Identifier": {
+            "PURL": "pkg:npm/sonner@2.0.7",
+            "UID": "19bc79c81975565"
+          },
+          "Version": "2.0.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4247,
+              "EndLine": 4256
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tailwind-merge@3.6.0",
+          "Name": "tailwind-merge",
+          "Identifier": {
+            "PURL": "pkg:npm/tailwind-merge@3.6.0",
+            "UID": "62b03b13e3ed8920"
+          },
+          "Version": "3.6.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 4267,
+              "EndLine": 4276
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@floating-ui/core@1.8.0",
+          "Name": "@floating-ui/core",
+          "Identifier": {
+            "PURL": "pkg:npm/%40floating-ui/core@1.8.0",
+            "UID": "19fd08c4c6abdb60"
+          },
+          "Version": "1.8.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@floating-ui/utils@0.2.12"
+          ],
+          "Locations": [
+            {
+              "StartLine": 761,
+              "EndLine": 769
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@floating-ui/dom@1.8.0",
+          "Name": "@floating-ui/dom",
+          "Identifier": {
+            "PURL": "pkg:npm/%40floating-ui/dom@1.8.0",
+            "UID": "1696076ff825f90e"
+          },
+          "Version": "1.8.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@floating-ui/core@1.8.0",
+            "@floating-ui/utils@0.2.12"
+          ],
+          "Locations": [
+            {
+              "StartLine": 770,
+              "EndLine": 779
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@floating-ui/react-dom@2.1.9",
+          "Name": "@floating-ui/react-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/%40floating-ui/react-dom@2.1.9",
+            "UID": "32b8da88444971"
+          },
+          "Version": "2.1.9",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@floating-ui/dom@1.8.0",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 780,
+              "EndLine": 792
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@floating-ui/utils@0.2.12",
+          "Name": "@floating-ui/utils",
+          "Identifier": {
+            "PURL": "pkg:npm/%40floating-ui/utils@0.2.12",
+            "UID": "1d3566c738054b33"
+          },
+          "Version": "0.2.12",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 793,
+              "EndLine": 798
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/number@1.1.2",
+          "Name": "@radix-ui/number",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/number@1.1.2",
+            "UID": "c4a5e58c4832723c"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 849,
+              "EndLine": 854
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/primitive@1.1.4",
+          "Name": "@radix-ui/primitive",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/primitive@1.1.4",
+            "UID": "6440e9273b8881e9"
+          },
+          "Version": "1.1.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 855,
+              "EndLine": 860
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-accessible-icon@1.1.11",
+          "Name": "@radix-ui/react-accessible-icon",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-accessible-icon@1.1.11",
+            "UID": "9a333a0d17a58257"
+          },
+          "Version": "1.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-visually-hidden@1.2.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 861,
+              "EndLine": 883
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-accordion@1.2.15",
+          "Name": "@radix-ui/react-accordion",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-accordion@1.2.15",
+            "UID": "417f2d4c058abe53"
+          },
+          "Version": "1.2.15",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-collapsible@1.1.15",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 884,
+              "EndLine": 914
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-alert-dialog@1.1.18",
+          "Name": "@radix-ui/react-alert-dialog",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-alert-dialog@1.1.18",
+            "UID": "81ecdc3b22538e9c"
+          },
+          "Version": "1.1.18",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-dialog@1.1.18",
+            "@radix-ui/react-primitive@2.1.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 915,
+              "EndLine": 941
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-arrow@1.1.11",
+          "Name": "@radix-ui/react-arrow",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-arrow@1.1.11",
+            "UID": "12795a52467978cb"
+          },
+          "Version": "1.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-primitive@2.1.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 942,
+              "EndLine": 964
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-aspect-ratio@1.1.11",
+          "Name": "@radix-ui/react-aspect-ratio",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-aspect-ratio@1.1.11",
+            "UID": "c5e9c73558e01f32"
+          },
+          "Version": "1.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-primitive@2.1.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 965,
+              "EndLine": 987
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-avatar@1.2.1",
+          "Name": "@radix-ui/react-avatar",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-avatar@1.2.1",
+            "UID": "22731035ee428c5f"
+          },
+          "Version": "1.2.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@radix-ui/react-use-is-hydrated@0.1.1",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 988,
+              "EndLine": 1014
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-checkbox@1.3.6",
+          "Name": "@radix-ui/react-checkbox",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-checkbox@1.3.6",
+            "UID": "b578d9d56de250b6"
+          },
+          "Version": "1.3.6",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-previous@1.1.2",
+            "@radix-ui/react-use-size@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1015,
+              "EndLine": 1044
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-collapsible@1.1.15",
+          "Name": "@radix-ui/react-collapsible",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-collapsible@1.1.15",
+            "UID": "770b5a9e767e0e59"
+          },
+          "Version": "1.1.15",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1045,
+              "EndLine": 1074
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-collection@1.1.11",
+          "Name": "@radix-ui/react-collection",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-collection@1.1.11",
+            "UID": "99e4818d5921cd18"
+          },
+          "Version": "1.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-slot@1.3.0",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1075,
+              "EndLine": 1100
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-compose-refs@1.1.3",
+          "Name": "@radix-ui/react-compose-refs",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-compose-refs@1.1.3",
+            "UID": "456fe46afc52d3a6"
+          },
+          "Version": "1.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1101,
+              "EndLine": 1115
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-context@1.1.4",
+          "Name": "@radix-ui/react-context",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-context@1.1.4",
+            "UID": "f0aacba8f999cd79"
+          },
+          "Version": "1.1.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1116,
+              "EndLine": 1130
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-context-menu@2.3.2",
+          "Name": "@radix-ui/react-context-menu",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-context-menu@2.3.2",
+            "UID": "dc5b466fefb3ea31"
+          },
+          "Version": "2.3.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-menu@2.1.19",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1131,
+              "EndLine": 1157
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-dialog@1.1.18",
+          "Name": "@radix-ui/react-dialog",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-dialog@1.1.18",
+            "UID": "b1ae8a4bbba35caa"
+          },
+          "Version": "1.1.18",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-dismissable-layer@1.1.14",
+            "@radix-ui/react-focus-guards@1.1.4",
+            "@radix-ui/react-focus-scope@1.1.11",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-portal@1.1.13",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-slot@1.3.0",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "aria-hidden@1.2.6",
+            "react-dom@19.2.7",
+            "react-remove-scroll@2.7.2",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1158,
+              "EndLine": 1193
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-direction@1.1.2",
+          "Name": "@radix-ui/react-direction",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-direction@1.1.2",
+            "UID": "6ddfdc1a990cff54"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1194,
+              "EndLine": 1208
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-dismissable-layer@1.1.14",
+          "Name": "@radix-ui/react-dismissable-layer",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-dismissable-layer@1.1.14",
+            "UID": "58bbb659acad49f1"
+          },
+          "Version": "1.1.14",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@radix-ui/react-use-effect-event@0.0.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1209,
+              "EndLine": 1235
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-dropdown-menu@2.1.19",
+          "Name": "@radix-ui/react-dropdown-menu",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-dropdown-menu@2.1.19",
+            "UID": "ed834673c42cefde"
+          },
+          "Version": "2.1.19",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-menu@2.1.19",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1236,
+              "EndLine": 1264
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-focus-guards@1.1.4",
+          "Name": "@radix-ui/react-focus-guards",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-focus-guards@1.1.4",
+            "UID": "29dc621faa5a36fb"
+          },
+          "Version": "1.1.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1265,
+              "EndLine": 1279
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-focus-scope@1.1.11",
+          "Name": "@radix-ui/react-focus-scope",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-focus-scope@1.1.11",
+            "UID": "f41e5ff0089b6cec"
+          },
+          "Version": "1.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1280,
+              "EndLine": 1304
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-form@0.1.11",
+          "Name": "@radix-ui/react-form",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-form@0.1.11",
+            "UID": "efb895888418159a"
+          },
+          "Version": "0.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-label@2.1.11",
+            "@radix-ui/react-primitive@2.1.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1305,
+              "EndLine": 1332
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-hover-card@1.1.18",
+          "Name": "@radix-ui/react-hover-card",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-hover-card@1.1.18",
+            "UID": "4d643c9b400d7878"
+          },
+          "Version": "1.1.18",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-dismissable-layer@1.1.14",
+            "@radix-ui/react-popper@1.3.2",
+            "@radix-ui/react-portal@1.1.13",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1333,
+              "EndLine": 1363
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-id@1.1.2",
+          "Name": "@radix-ui/react-id",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-id@1.1.2",
+            "UID": "ad2e287f6c6f8d5"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1364,
+              "EndLine": 1381
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-label@2.1.11",
+          "Name": "@radix-ui/react-label",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-label@2.1.11",
+            "UID": "8815cf7417c9ebe"
+          },
+          "Version": "2.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-primitive@2.1.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1382,
+              "EndLine": 1404
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-menu@2.1.19",
+          "Name": "@radix-ui/react-menu",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-menu@2.1.19",
+            "UID": "803a8bff7a771a7a"
+          },
+          "Version": "2.1.19",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-dismissable-layer@1.1.14",
+            "@radix-ui/react-focus-guards@1.1.4",
+            "@radix-ui/react-focus-scope@1.1.11",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-popper@1.3.2",
+            "@radix-ui/react-portal@1.1.13",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-roving-focus@1.1.14",
+            "@radix-ui/react-slot@1.3.0",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "aria-hidden@1.2.6",
+            "react-dom@19.2.7",
+            "react-remove-scroll@2.7.2",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1405,
+              "EndLine": 1444
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-menubar@1.1.19",
+          "Name": "@radix-ui/react-menubar",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-menubar@1.1.19",
+            "UID": "e4607b9dd204bcdd"
+          },
+          "Version": "1.1.19",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-menu@2.1.19",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-roving-focus@1.1.14",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1445,
+              "EndLine": 1476
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-navigation-menu@1.2.17",
+          "Name": "@radix-ui/react-navigation-menu",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-navigation-menu@1.2.17",
+            "UID": "f78f15ad1d93502d"
+          },
+          "Version": "1.2.17",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-dismissable-layer@1.1.14",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@radix-ui/react-use-previous@1.1.2",
+            "@radix-ui/react-visually-hidden@1.2.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1477,
+              "EndLine": 1512
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-one-time-password-field@0.1.11",
+          "Name": "@radix-ui/react-one-time-password-field",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-one-time-password-field@0.1.11",
+            "UID": "f67016a893947342"
+          },
+          "Version": "0.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/number@1.1.2",
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-roving-focus@1.1.14",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-effect-event@0.0.3",
+            "@radix-ui/react-use-is-hydrated@0.1.1",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1513,
+              "EndLine": 1546
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-password-toggle-field@0.1.6",
+          "Name": "@radix-ui/react-password-toggle-field",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-password-toggle-field@0.1.6",
+            "UID": "fc36d00ce21b8962"
+          },
+          "Version": "0.1.6",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-effect-event@0.0.3",
+            "@radix-ui/react-use-is-hydrated@0.1.1",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1547,
+              "EndLine": 1576
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-popover@1.1.18",
+          "Name": "@radix-ui/react-popover",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-popover@1.1.18",
+            "UID": "b8330f3317133547"
+          },
+          "Version": "1.1.18",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-dismissable-layer@1.1.14",
+            "@radix-ui/react-focus-guards@1.1.4",
+            "@radix-ui/react-focus-scope@1.1.11",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-popper@1.3.2",
+            "@radix-ui/react-portal@1.1.13",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-slot@1.3.0",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "aria-hidden@1.2.6",
+            "react-dom@19.2.7",
+            "react-remove-scroll@2.7.2",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1577,
+              "EndLine": 1613
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-popper@1.3.2",
+          "Name": "@radix-ui/react-popper",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-popper@1.3.2",
+            "UID": "2c6abca0bf5ee9e9"
+          },
+          "Version": "1.3.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@floating-ui/react-dom@2.1.9",
+            "@radix-ui/react-arrow@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@radix-ui/react-use-rect@1.1.2",
+            "@radix-ui/react-use-size@1.1.2",
+            "@radix-ui/rect@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1614,
+              "EndLine": 1645
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-portal@1.1.13",
+          "Name": "@radix-ui/react-portal",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-portal@1.1.13",
+            "UID": "d550060220aa1ec7"
+          },
+          "Version": "1.1.13",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1646,
+              "EndLine": 1669
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-presence@1.1.6",
+          "Name": "@radix-ui/react-presence",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-presence@1.1.6",
+            "UID": "5d66df20173593f9"
+          },
+          "Version": "1.1.6",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1670,
+              "EndLine": 1692
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-primitive@2.1.7",
+          "Name": "@radix-ui/react-primitive",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-primitive@2.1.7",
+            "UID": "2af5fd26f3865640"
+          },
+          "Version": "2.1.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-slot@1.3.0",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1693,
+              "EndLine": 1715
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-progress@1.1.11",
+          "Name": "@radix-ui/react-progress",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-progress@1.1.11",
+            "UID": "94414f8f3d34ea2d"
+          },
+          "Version": "1.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-primitive@2.1.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1716,
+              "EndLine": 1739
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-radio-group@1.4.2",
+          "Name": "@radix-ui/react-radio-group",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-radio-group@1.4.2",
+            "UID": "9fa94523622788bb"
+          },
+          "Version": "1.4.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-roving-focus@1.1.14",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-previous@1.1.2",
+            "@radix-ui/react-use-size@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1740,
+              "EndLine": 1771
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-roving-focus@1.1.14",
+          "Name": "@radix-ui/react-roving-focus",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-roving-focus@1.1.14",
+            "UID": "79ba1e7148c28ebf"
+          },
+          "Version": "1.1.14",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1772,
+              "EndLine": 1802
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-scroll-area@1.2.13",
+          "Name": "@radix-ui/react-scroll-area",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-scroll-area@1.2.13",
+            "UID": "c16ede9b43735736"
+          },
+          "Version": "1.2.13",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/number@1.1.2",
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1803,
+              "EndLine": 1833
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-select@2.3.2",
+          "Name": "@radix-ui/react-select",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-select@2.3.2",
+            "UID": "fd0ccc09b85a2083"
+          },
+          "Version": "2.3.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/number@1.1.2",
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-dismissable-layer@1.1.14",
+            "@radix-ui/react-focus-guards@1.1.4",
+            "@radix-ui/react-focus-scope@1.1.11",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-popper@1.3.2",
+            "@radix-ui/react-portal@1.1.13",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-slot@1.3.0",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@radix-ui/react-use-previous@1.1.2",
+            "@radix-ui/react-visually-hidden@1.2.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "aria-hidden@1.2.6",
+            "react-dom@19.2.7",
+            "react-remove-scroll@2.7.2",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1834,
+              "EndLine": 1877
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-separator@1.1.11",
+          "Name": "@radix-ui/react-separator",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-separator@1.1.11",
+            "UID": "ea3b0fcbedceb06b"
+          },
+          "Version": "1.1.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-primitive@2.1.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1878,
+              "EndLine": 1900
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-slider@1.4.2",
+          "Name": "@radix-ui/react-slider",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-slider@1.4.2",
+            "UID": "c9e56eb194ab49e7"
+          },
+          "Version": "1.4.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/number@1.1.2",
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@radix-ui/react-use-previous@1.1.2",
+            "@radix-ui/react-use-size@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1901,
+              "EndLine": 1933
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-slot@1.3.0",
+          "Name": "@radix-ui/react-slot",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-slot@1.3.0",
+            "UID": "dc1ea69b0c6aa163"
+          },
+          "Version": "1.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1934,
+              "EndLine": 1951
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-switch@1.3.2",
+          "Name": "@radix-ui/react-switch",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-switch@1.3.2",
+            "UID": "9a136db509a95575"
+          },
+          "Version": "1.3.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-previous@1.1.2",
+            "@radix-ui/react-use-size@1.1.2",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1952,
+              "EndLine": 1980
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-tabs@1.1.16",
+          "Name": "@radix-ui/react-tabs",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-tabs@1.1.16",
+            "UID": "f601a12d7a4a4cc4"
+          },
+          "Version": "1.1.16",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-roving-focus@1.1.14",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1981,
+              "EndLine": 2010
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-toast@1.2.18",
+          "Name": "@radix-ui/react-toast",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-toast@1.2.18",
+            "UID": "b14cadcc1a9cc478"
+          },
+          "Version": "1.2.18",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-collection@1.1.11",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-dismissable-layer@1.1.14",
+            "@radix-ui/react-portal@1.1.13",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@radix-ui/react-visually-hidden@1.2.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2011,
+              "EndLine": 2044
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-toggle@1.1.13",
+          "Name": "@radix-ui/react-toggle",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-toggle@1.1.13",
+            "UID": "8dbd20ae6ae505de"
+          },
+          "Version": "1.1.13",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2045,
+              "EndLine": 2069
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-toggle-group@1.1.14",
+          "Name": "@radix-ui/react-toggle-group",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-toggle-group@1.1.14",
+            "UID": "3122fa2fe883a203"
+          },
+          "Version": "1.1.14",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-roving-focus@1.1.14",
+            "@radix-ui/react-toggle@1.1.13",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2070,
+              "EndLine": 2098
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-toolbar@1.1.14",
+          "Name": "@radix-ui/react-toolbar",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-toolbar@1.1.14",
+            "UID": "26fe66c8b5820dc3"
+          },
+          "Version": "1.1.14",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-direction@1.1.2",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-roving-focus@1.1.14",
+            "@radix-ui/react-separator@1.1.11",
+            "@radix-ui/react-toggle-group@1.1.14",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2099,
+              "EndLine": 2127
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-tooltip@1.2.11",
+          "Name": "@radix-ui/react-tooltip",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-tooltip@1.2.11",
+            "UID": "42e07f71235dbb50"
+          },
+          "Version": "1.2.11",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/primitive@1.1.4",
+            "@radix-ui/react-compose-refs@1.1.3",
+            "@radix-ui/react-context@1.1.4",
+            "@radix-ui/react-dismissable-layer@1.1.14",
+            "@radix-ui/react-id@1.1.2",
+            "@radix-ui/react-popper@1.3.2",
+            "@radix-ui/react-portal@1.1.13",
+            "@radix-ui/react-presence@1.1.6",
+            "@radix-ui/react-primitive@2.1.7",
+            "@radix-ui/react-slot@1.3.0",
+            "@radix-ui/react-use-controllable-state@1.2.3",
+            "@radix-ui/react-visually-hidden@1.2.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2128,
+              "EndLine": 2161
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-use-callback-ref@1.1.2",
+          "Name": "@radix-ui/react-use-callback-ref",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-use-callback-ref@1.1.2",
+            "UID": "4f79045d78e3c1aa"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2162,
+              "EndLine": 2176
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-use-controllable-state@1.2.3",
+          "Name": "@radix-ui/react-use-controllable-state",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-use-controllable-state@1.2.3",
+            "UID": "5047020b23e997dc"
+          },
+          "Version": "1.2.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-use-effect-event@0.0.3",
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2177,
+              "EndLine": 2195
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-use-effect-event@0.0.3",
+          "Name": "@radix-ui/react-use-effect-event",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-use-effect-event@0.0.3",
+            "UID": "8d6f81dea45beb06"
+          },
+          "Version": "0.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2196,
+              "EndLine": 2213
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-use-escape-keydown@1.1.3",
+          "Name": "@radix-ui/react-use-escape-keydown",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-use-escape-keydown@1.1.3",
+            "UID": "a2ba83aa98ededa0"
+          },
+          "Version": "1.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-use-callback-ref@1.1.2",
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2214,
+              "EndLine": 2231
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-use-is-hydrated@0.1.1",
+          "Name": "@radix-ui/react-use-is-hydrated",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-use-is-hydrated@0.1.1",
+            "UID": "5e6be44f3593919f"
+          },
+          "Version": "0.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2232,
+              "EndLine": 2246
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-use-layout-effect@1.1.2",
+          "Name": "@radix-ui/react-use-layout-effect",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-use-layout-effect@1.1.2",
+            "UID": "625f02cbb5112598"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2247,
+              "EndLine": 2261
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-use-previous@1.1.2",
+          "Name": "@radix-ui/react-use-previous",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-use-previous@1.1.2",
+            "UID": "b3bf00b4a6dc4e09"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2262,
+              "EndLine": 2276
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-use-rect@1.1.2",
+          "Name": "@radix-ui/react-use-rect",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-use-rect@1.1.2",
+            "UID": "c4618009d4f240b2"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/rect@1.1.2",
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2277,
+              "EndLine": 2294
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-use-size@1.1.2",
+          "Name": "@radix-ui/react-use-size",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-use-size@1.1.2",
+            "UID": "22b173b8ea87c641"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-use-layout-effect@1.1.2",
+            "@types/react@19.2.17",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2295,
+              "EndLine": 2312
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-visually-hidden@1.2.7",
+          "Name": "@radix-ui/react-visually-hidden",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-visually-hidden@1.2.7",
+            "UID": "e87977373cf2a93a"
+          },
+          "Version": "1.2.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@radix-ui/react-primitive@2.1.7",
+            "@types/react-dom@19.2.3",
+            "@types/react@19.2.17",
+            "react-dom@19.2.7",
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2313,
+              "EndLine": 2335
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/rect@1.1.2",
+          "Name": "@radix-ui/rect",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/rect@1.1.2",
+            "UID": "cf640f8dce25f491"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2336,
+              "EndLine": 2341
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/history@1.162.0",
+          "Name": "@tanstack/history",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/history@1.162.0",
+            "UID": "62c920c423277961"
+          },
+          "Version": "1.162.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3036,
+              "EndLine": 3048
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/query-core@5.101.2",
+          "Name": "@tanstack/query-core",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/query-core@5.101.2",
+            "UID": "b294254f70e57e92"
+          },
+          "Version": "5.101.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3049,
+              "EndLine": 3058
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/react-store@0.9.3",
+          "Name": "@tanstack/react-store",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/react-store@0.9.3",
+            "UID": "3885bf69f93c5ca8"
+          },
+          "Version": "0.9.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@tanstack/store@0.9.3",
+            "react-dom@19.2.7",
+            "react@19.2.7",
+            "use-sync-external-store@1.7.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3098,
+              "EndLine": 3115
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/router-core@1.171.14",
+          "Name": "@tanstack/router-core",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/router-core@1.171.14",
+            "UID": "e02b896102398ec6"
+          },
+          "Version": "1.171.14",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@tanstack/history@1.162.0",
+            "cookie-es@3.1.1",
+            "seroval-plugins@1.8.0",
+            "seroval@1.8.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3116,
+              "EndLine": 3134
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/store@0.9.3",
+          "Name": "@tanstack/store",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/store@0.9.3",
+            "UID": "7eb34bb63c0db25c"
+          },
+          "Version": "0.9.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3135,
+              "EndLine": 3144
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "aria-hidden@1.2.6",
+          "Name": "aria-hidden",
+          "Identifier": {
+            "PURL": "pkg:npm/aria-hidden@1.2.6",
+            "UID": "24dd1dcba7d8c071"
+          },
+          "Version": "1.2.6",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "tslib@2.9.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3248,
+              "EndLine": 3259
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "cookie-es@3.1.1",
+          "Name": "cookie-es",
+          "Identifier": {
+            "PURL": "pkg:npm/cookie-es@3.1.1",
+            "UID": "40a4d425f92cfd1b"
+          },
+          "Version": "3.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3356,
+              "EndLine": 3361
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "csstype@3.2.4",
+          "Name": "csstype",
+          "Identifier": {
+            "PURL": "pkg:npm/csstype@3.2.4",
+            "UID": "fb51cd83ac6c64c4"
+          },
+          "Version": "3.2.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3362,
+              "EndLine": 3368
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "detect-node-es@1.1.0",
+          "Name": "detect-node-es",
+          "Identifier": {
+            "PURL": "pkg:npm/detect-node-es@1.1.0",
+            "UID": "e2883225502084a7"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3397,
+              "EndLine": 3402
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "get-nonce@1.0.1",
+          "Name": "get-nonce",
+          "Identifier": {
+            "PURL": "pkg:npm/get-nonce@1.0.1",
+            "UID": "b9e45c46bcfe1d41"
+          },
+          "Version": "1.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3519,
+              "EndLine": 3527
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "isbot@5.2.3",
+          "Name": "isbot",
+          "Identifier": {
+            "PURL": "pkg:npm/isbot@5.2.3",
+            "UID": "447f7a43ba2f4407"
+          },
+          "Version": "5.2.3",
+          "Licenses": [
+            "Unlicense"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3535,
+              "EndLine": 3543
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-remove-scroll@2.7.2",
+          "Name": "react-remove-scroll",
+          "Identifier": {
+            "PURL": "pkg:npm/react-remove-scroll@2.7.2",
+            "UID": "c634db68f684cb29"
+          },
+          "Version": "2.7.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react-remove-scroll-bar@2.3.8",
+            "react-style-singleton@2.2.3",
+            "react@19.2.7",
+            "tslib@2.9.1",
+            "use-callback-ref@1.3.3",
+            "use-sidecar@1.1.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4095,
+              "EndLine": 4119
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-remove-scroll-bar@2.3.8",
+          "Name": "react-remove-scroll-bar",
+          "Identifier": {
+            "PURL": "pkg:npm/react-remove-scroll-bar@2.3.8",
+            "UID": "c9e4ca07ecd5c837"
+          },
+          "Version": "2.3.8",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react-style-singleton@2.2.3",
+            "react@19.2.7",
+            "tslib@2.9.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4120,
+              "EndLine": 4141
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-style-singleton@2.2.3",
+          "Name": "react-style-singleton",
+          "Identifier": {
+            "PURL": "pkg:npm/react-style-singleton@2.2.3",
+            "UID": "4fdc6d0fc2a0da88"
+          },
+          "Version": "2.2.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "get-nonce@1.0.1",
+            "react@19.2.7",
+            "tslib@2.9.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4142,
+              "EndLine": 4163
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "scheduler@0.27.0",
+          "Name": "scheduler",
+          "Identifier": {
+            "PURL": "pkg:npm/scheduler@0.27.0",
+            "UID": "78dd4a0ff170b68"
+          },
+          "Version": "0.27.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4210,
+              "EndLine": 4215
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "seroval@1.8.2",
+          "Name": "seroval",
+          "Identifier": {
+            "PURL": "pkg:npm/seroval@1.8.2",
+            "UID": "c16acda06aa2f5af"
+          },
+          "Version": "1.8.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4226,
+              "EndLine": 4234
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "seroval-plugins@1.8.0",
+          "Name": "seroval-plugins",
+          "Identifier": {
+            "PURL": "pkg:npm/seroval-plugins@1.8.0",
+            "UID": "d89b85895192a9cf"
+          },
+          "Version": "1.8.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "seroval@1.8.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4235,
+              "EndLine": 4246
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tslib@2.9.1",
+          "Name": "tslib",
+          "Identifier": {
+            "PURL": "pkg:npm/tslib@2.9.1",
+            "UID": "65aff71b2477854b"
+          },
+          "Version": "2.9.1",
+          "Licenses": [
+            "0BSD"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4315,
+              "EndLine": 4320
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "use-callback-ref@1.3.3",
+          "Name": "use-callback-ref",
+          "Identifier": {
+            "PURL": "pkg:npm/use-callback-ref@1.3.3",
+            "UID": "79b75db8a850de0c"
+          },
+          "Version": "1.3.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "react@19.2.7",
+            "tslib@2.9.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4373,
+              "EndLine": 4393
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "use-sidecar@1.1.3",
+          "Name": "use-sidecar",
+          "Identifier": {
+            "PURL": "pkg:npm/use-sidecar@1.1.3",
+            "UID": "cf2d438b9352e9fb"
+          },
+          "Version": "1.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.2.17",
+            "detect-node-es@1.1.0",
+            "react@19.2.7",
+            "tslib@2.9.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4394,
+              "EndLine": 4415
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "use-sync-external-store@1.7.0",
+          "Name": "use-sync-external-store",
+          "Identifier": {
+            "PURL": "pkg:npm/use-sync-external-store@1.7.0",
+            "UID": "c36faebd33094bc7"
+          },
+          "Version": "1.7.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "react@19.2.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4416,
+              "EndLine": 4424
+            }
+          ],
+          "AnalyzedBy": "npm"
+        }
+      ]
+    }
+  ]
+}

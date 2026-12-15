@@ -6,7 +6,7 @@ import path from 'node:path'
 import { chromium } from 'playwright-core'
 import { examplePDF, withService } from '../../tests/fixture.mjs'
 import { startBrowserCoverage, saveBrowserCoverage } from '../../ci/quality/browser.mjs'
-import { checkAssignmentEditor } from './editor-checks.mjs'
+import { checkAssignmentEditor, checkRejectedAssignmentDraft } from './editor-checks.mjs'
 
 const binary = process.argv[2]
 if (!binary) throw new Error('Передайте путь к исполняемому файлу Scan Grader.')
@@ -226,6 +226,7 @@ async function checkClassroom(browser, { base, dataDir, teacherPassword }) {
     await checkAssignmentEditor(teacher)
     await teacher.locator('#statement').fill('Решите уравнение $2x=4$.')
     await checkNarrowForm(teacher)
+    await checkRejectedAssignmentDraft(teacher)
     await teacher.locator('[name=reference]').setInputFiles({ name: 'solutions.tex', mimeType: 'text/plain', buffer: Buffer.from('\\section*{Задача 1} $x=2$.') })
     await teacher.getByRole('button', { name: 'Опубликовать задание', exact: true }).click()
     await teacher.waitForURL(/\/classroom\/assignments\/\d+$/)

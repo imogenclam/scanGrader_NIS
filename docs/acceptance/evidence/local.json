@@ -1,60 +1,46 @@
 {
-  "date": "2026-11-25",
-  "executor": "local automated tests",
+  "date": "2026-12-11",
+  "executor": "local automated acceptance harness",
+  "checkout_base_commit": "439488e45752fc951764adfce54fd30869b34bbd",
+  "version": "КТ-4 (локальный релиз-кандидат)",
+  "release_image_id": "sha256:05a1066780a3572cd84b8a8c8a003c71295123c83b369e23240c805169d8ea43",
+  "sqlite_schema": 4,
+  "config_sha256_lf": {
+    "Dockerfile": "0fbd253fe698a55210132f298c51e92f559247592c7d6787a8fc802b88ce7999",
+    ".dockerignore": "e6cb15e8ffb398101f1d498c5cb07ec8f538376ea02f232139ec6a524cc74aa5",
+    "compose.yaml": "a86a0a6df91277a8a3f82b8e56ec89cbe133563afe8aea4ba4a493a0c9d60856",
+    ".env.example": "892e927ced743b21999bb4d561befc46a8211e4861f0351140ecf4b6dd451e68",
+    "ops/host.example.json": "bb3a4783d10eed8357d9949d414ba2503f4c736c536271314bf3917eab10a1b7",
+    ".github/workflows/check.yml": "c69d62657de2802f616a8b433dc82b194bc47345c23d1c60cc0283c40214ef8e",
+    ".github/workflows/delivery.yml": "44d0c12cebc9df9f7218d46796291f75ad34c317d1a7d1d391b11fc068ad4e65"
+  },
+  "windows_binary_sha256": "8a41c70e56635e15eb3b7b739397c608020fdad5b9db29c51a5e4fd6faac487d",
+  "windows_coverage_binary_sha256": "eb73258abf994a228b45dc4288636a8f3290588dfb7f5b22fc8ea76c6e426c49",
+  "linux_binary_sha256": "c903f4ef930a4135460c5f2535f38e4efa35f01978404e7cf90a90fb8e6c03a1",
+  "application_source_sha256_lf": "c459d904ffa942a73334ab72159ccf82e81c966fa38fc87a1a30c1c3eae270a8",
   "environment": {
-    "host": "Windows 11 x64",
+    "host": "Windows x64",
+    "docker": "29.1.3",
     "go": "1.26.11",
     "node": "24.18.0",
-    "database": "isolated SQLite",
+    "chrome": "158.0.8127.108",
+    "synthetic_data": true,
     "external_model_calls": 0
   },
-  "binary_sha256": "092fc2f7f4df9b1c260b4fbc57954194c9499c61888997ac7bdbfad2be65ec07",
-  "build": "go build -buildvcs=false -mod=readonly -trimpath ./cmd/server",
-  "checks": [
-    {
-      "check": "http",
-      "result": "passed",
-      "raw_log_sha256": "c87348158c3a0570b317e9fdb3a4ece8ceb841d6b7235ae681667713b0b5c52a",
-      "observations": [
-        "Регистрация, подтверждение почты и изоляция сессий проверены.",
-        "Публикация, права, повтор сдачи, ручная проверка и получение итога проверены."
-      ]
-    },
-    {
-      "check": "chrome",
-      "result": "passed",
-      "raw_log_sha256": "454bb4c1ebfeb4f75f575b650c727193ddc161ed40d405eb4d2e1b0f4a755172",
-      "observations": [
-        "Обе роли зарегистрированы. Проверены вход по email, профиль, вступление, публикация .tex и открытие первоначального PDF после повторной сдачи.",
-        "Проверены PDF.js, итог 0,7, права другого преподавателя, смена пароля, мобильное меню и обе темы."
-      ]
-    },
-    {
-      "check": "packages_go",
-      "result": "passed",
-      "raw_log_sha256": "ef4d57c0394ab432c2833fc747b2f9390d5dad77e0aaf75ea4867c38e7fa0706",
-      "observations": [
-        "ok  \tscangrader/internal/storage\t1.260s",
-        "ok  \tscangrader/internal/grading\t0.946s"
-      ]
-    },
-    {
-      "check": "classroom_go",
-      "result": "passed",
-      "raw_log_sha256": "32611955e1c245c97707170f3167bac660ef3e4954b4e66e2e6b904acd3845c8",
-      "observations": [
-        "--- PASS: TestClassroomFromPublicationToApprovedFractionalGrade (1.86s)",
-        "--- PASS: TestVerifiedTeacherCanCreateOnlyOwnSubjects (0.90s)"
-      ]
-    },
-    {
-      "check": "failures_observability",
-      "result": "passed",
-      "raw_log_sha256": "33078059d784988b69f48ca9639a6dd1ae900161de68711d530448f4ae1d32d0",
-      "observations": [
-        "184: 5 черновиков, 6 ручных исходов, 11 пар событий, 0 утечек контрольных значений",
-        "--- PASS: TestAcceptanceFailuresAndProcessingLog (14.42s)"
-      ]
-    }
-  ]
+  "evidence_sha256": {
+    "go-tests.json": "3c4ceaa8a7ead6f2f380b130b4ad83fa3644a0c05a79f3a8360e3dff8b521120",
+    "web-unit.tap": "8077081986f171d384304980c08df3150e62e169c2e3def00069df1ed97b0b41",
+    "http-contract.txt": "6f85892265e544559b5e35c7760358c43bfaa0c03bb8e09cdb506ffd55e5e71e",
+    "chromium.txt": "554a07f341616e700bd3798497360f130086607afa203f5aca191871907434f3",
+    "polling.tap": "acd8d48371d938b9f199db4743875eaef511640630c973a80fca87087ac20376",
+    "coverage-summary.json": "63afe8cda12c16af60912d1523f18b9edd90f8e26f4a4d90d53dfd601e5a1c9b",
+    "security.json": "7f9fe1ffd415608a2a19b25911afeeb25c3518d94c9a6b602d836a97d65054c9"
+  },
+  "acceptance": {
+    "PASS": 24,
+    "FAIL": 0,
+    "BLOCKED": [
+      "AT-010"
+    ]
+  }
 }

@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-11",
+  "trivy_database_updated_utc": "2026-12-11T13:30:51.445317516Z",
+  "runtime_image_id": "sha256:05a1066780a3572cd84b8a8c8a003c71295123c83b369e23240c805169d8ea43",
+  "scan_filter": [
+    "HIGH",
+    "CRITICAL"
+  ],
+  "trivy": {
+    "lockfiles": {
+      "groups": [
+        {
+          "type": "npm",
+          "target": "ci/quality/package-lock.json",
+          "high_or_critical": []
+        },
+        {
+          "type": "gomod",
+          "target": "go.mod",
+          "high_or_critical": []
+        },
+        {
+          "type": "npm",
+          "target": "web/package-lock.json",
+          "high_or_critical": []
+        }
+      ],
+      "report": "scanners/lockfiles.json",
+      "report_sha256": "33e66d995b10efdd9189e2b0f69ef6c81ef10b3c680d20e8713d320d4a68255b"
+    },
+    "vendored_js": {
+      "groups": [
+        {
+          "type": "node-pkg",
+          "target": "Node.js",
+          "high_or_critical": []
+        }
+      ],
+      "report": "scanners/vendored_js.json",
+      "report_sha256": "08fe4c8bafbe7b405da0e68a885baaea8ae1410f85c6783a54d3d56af2ba87d7"
+    },
+    "runtime": {
+      "groups": [
+        {
+          "type": "alpine",
+          "target": "runtime (Alpine 3.25.0)",
+          "high_or_critical": []
+        },
+        {
+          "type": "gobinary",
+          "target": "usr/local/bin/scangrader",
+          "high_or_critical": []
+        }
+      ],
+      "report": "scanners/runtime.json",
+      "report_sha256": "b629438cc00f9302e93442328772a36c54f418244fa92e454d3458bbb5bd742e"
+    }
+  },
+  "semgrep": {
+    "version": "1.99.0",
+    "rulesets": [
+      "p/golang",
+      "p/typescript",
+      "p/react"
+    ],
+    "files_scanned": 136,
+    "findings": 0,
+    "errors": 0,
+    "raw_report_sha256": "b2fe26296e18ed1ce6232ae5cba47488afbfcfc59a64ae8f46b13ddf2a27bb14"
+  }
+}

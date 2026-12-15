@@ -1,15 +1,14 @@
 {
   "version": "v2.26.1",
   "statistics": {
-    "files": 46,
-    "lines": 4733,
+    "files": 49,
+    "lines": 5147,
     "nosec": 0,
-    "found": 40
+    "found": 31
   },
   "severity": {
-    "HIGH": 7,
-    "LOW": 23,
-    "MEDIUM": 10
+    "LOW": 22,
+    "MEDIUM": 9
   },
   "findings": [
     {
@@ -25,7 +24,7 @@
       "severity": "MEDIUM",
       "confidence": "HIGH",
       "source": "internal/ai/ocr.go",
-      "line": "38",
+      "line": "42",
       "description": "Potential file inclusion via variable"
     },
     {
@@ -45,36 +44,28 @@
       "description": "Errors unhandled"
     },
     {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/ai/transcript_cache.go",
+      "line": "31",
+      "description": "Errors unhandled"
+    },
+    {
       "rule": "G304",
       "severity": "MEDIUM",
       "confidence": "HIGH",
       "source": "internal/ai/transcript_cache.go",
-      "line": "37",
+      "line": "40",
       "description": "Potential file inclusion via variable"
     },
     {
       "rule": "G304",
       "severity": "MEDIUM",
       "confidence": "HIGH",
-      "source": "internal/pdf/pdf_check.go",
-      "line": "55",
+      "source": "internal/ai/vision.go",
+      "line": "17",
       "description": "Potential file inclusion via variable"
-    },
-    {
-      "rule": "G703",
-      "severity": "HIGH",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_check.go",
-      "line": "55",
-      "description": "Path traversal via taint analysis"
-    },
-    {
-      "rule": "G115",
-      "severity": "HIGH",
-      "confidence": "MEDIUM",
-      "source": "internal/pdf/pdf_helper.go",
-      "line": "78",
-      "description": "integer overflow conversion uint64 -> int64"
     },
     {
       "rule": "G204",
@@ -89,80 +80,8 @@
       "severity": "LOW",
       "confidence": "HIGH",
       "source": "internal/pdf/pdf_shrink.go",
-      "line": "88",
+      "line": "180",
       "description": "Errors unhandled"
-    },
-    {
-      "rule": "G104",
-      "severity": "LOW",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_shrink.go",
-      "line": "89",
-      "description": "Errors unhandled"
-    },
-    {
-      "rule": "G304",
-      "severity": "MEDIUM",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_shrink.go",
-      "line": "103",
-      "description": "Potential file inclusion via variable"
-    },
-    {
-      "rule": "G703",
-      "severity": "HIGH",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_shrink.go",
-      "line": "103",
-      "description": "Path traversal via taint analysis"
-    },
-    {
-      "rule": "G703",
-      "severity": "HIGH",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_shrink.go",
-      "line": "144",
-      "description": "Path traversal via taint analysis"
-    },
-    {
-      "rule": "G104",
-      "severity": "LOW",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_shrink.go",
-      "line": "145",
-      "description": "Errors unhandled"
-    },
-    {
-      "rule": "G703",
-      "severity": "HIGH",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_shrink.go",
-      "line": "145",
-      "description": "Path traversal via taint analysis"
-    },
-    {
-      "rule": "G703",
-      "severity": "HIGH",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_shrink.go",
-      "line": "149",
-      "description": "Path traversal via taint analysis"
-    },
-    {
-      "rule": "G104",
-      "severity": "LOW",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_shrink.go",
-      "line": "150",
-      "description": "Errors unhandled"
-    },
-    {
-      "rule": "G703",
-      "severity": "HIGH",
-      "confidence": "HIGH",
-      "source": "internal/pdf/pdf_shrink.go",
-      "line": "150",
-      "description": "Path traversal via taint analysis"
     },
     {
       "rule": "G104",
@@ -189,6 +108,22 @@
       "description": "Subprocess launched with variable"
     },
     {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/assignment_drafts.go",
+      "line": "132",
+      "description": "Errors unhandled"
+    },
+    {
+      "rule": "G104",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "source": "internal/server/assignment_drafts.go",
+      "line": "136",
+      "description": "Errors unhandled"
+    },
+    {
       "rule": "G120",
       "severity": "MEDIUM",
       "confidence": "HIGH",
@@ -209,15 +144,7 @@
       "severity": "LOW",
       "confidence": "HIGH",
       "source": "internal/server/assignments.go",
-      "line": "146",
-      "description": "Errors unhandled"
-    },
-    {
-      "rule": "G104",
-      "severity": "LOW",
-      "confidence": "HIGH",
-      "source": "internal/server/assignments.go",
-      "line": "153",
+      "line": "151",
       "description": "Errors unhandled"
     },
     {
@@ -297,7 +224,7 @@
       "severity": "MEDIUM",
       "confidence": "HIGH",
       "source": "internal/server/users.go",
-      "line": "56",
+      "line": "58",
       "description": "http.Cookie missing or has insecure Secure, HttpOnly, or SameSite attribute"
     },
     {

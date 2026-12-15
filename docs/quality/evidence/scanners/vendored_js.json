@@ -1,0 +1,39 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a265a5-605e-7ace-a859-f9fd7d107aa0",
+  "CreatedAt": "2026-12-11T18:07:46.6553531+03:00",
+  "ArtifactName": "vendor.cdx.json",
+  "ArtifactType": "cyclonedx",
+  "Results": [
+    {
+      "Target": "Node.js",
+      "Class": "lang-pkgs",
+      "Type": "node-pkg",
+      "Packages": [
+        {
+          "ID": "mathjax@3.2.2",
+          "Name": "mathjax",
+          "Identifier": {
+            "PURL": "pkg:npm/mathjax@3.2.2",
+            "UID": "a30c65175819b6e1",
+            "BOMRef": "pkg:npm/mathjax@3.2.2"
+          },
+          "Version": "3.2.2"
+        },
+        {
+          "ID": "pdfjs-dist@4.10.38",
+          "Name": "pdfjs-dist",
+          "Identifier": {
+            "PURL": "pkg:npm/pdfjs-dist@4.10.38",
+            "UID": "65ad6a190ea6fdfa",
+            "BOMRef": "pkg:npm/pdfjs-dist@4.10.38"
+          },
+          "Version": "4.10.38"
+        }
+      ]
+    }
+  ]
+}

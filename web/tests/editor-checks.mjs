@@ -1,5 +1,35 @@
 import assert from 'node:assert/strict'
 
+export async function checkRejectedAssignmentDraft(page) {
+  const submit = page.getByRole('button', { name: 'Опубликовать задание', exact: true })
+  const max = page.getByLabel('Максимальный балл за задачу 1', { exact: true })
+  const file = page.getByLabel('Файл эталона')
+  const title = await page.locator('#title').inputValue()
+  const statement = await page.locator('#statement').inputValue()
+  const rejected = async (reason) => {
+    await submit.click()
+    await page.getByRole('alert').filter({ hasText: reason }).waitFor()
+    await page.getByText('Черновик сохранён', { exact: true }).waitFor()
+  }
+  await file.setInputFiles({ name: 'solutions.txt', mimeType: 'text/plain', buffer: Buffer.from('Закрытый ответ.') })
+  await rejected(/\.tex/)
+  await page.getByRole('link', { name: 'Назад к предмету' }).click()
+  await page.getByRole('link', { name: 'Продолжить черновик', exact: true }).click()
+  assert.equal(await page.locator('#title').inputValue(), title)
+  assert.equal(await page.locator('#statement').inputValue(), statement)
+  await page.getByText('solutions.txt', { exact: true }).waitFor()
+
+  await file.setInputFiles({ name: 'solutions.tex', mimeType: 'text/plain', buffer: Buffer.from('\\section*{Задача 1}\n\\paragraph{Задача 1}') })
+  await rejected(/повтор.*1|1.*повтор/i)
+  await page.reload()
+  await page.getByText('solutions.tex', { exact: true }).waitFor()
+  await max.fill('')
+  await rejected(/максим.*1|1.*максим/i)
+  await page.reload()
+  assert.equal(await max.inputValue(), '')
+  await max.fill('1')
+}
+
 export async function checkAssignmentEditor(page) {
   const field = page.getByLabel('Условия задания')
   await field.fill('корень')

@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-11T15:20:20.592563+00:00",
+  "profile": "local Docker Linux/amd64, 2 vCPU / 4 GiB per app",
+  "base_image_id": "sha256:05a1066780a3572cd84b8a8c8a003c71295123c83b369e23240c805169d8ea43",
+  "image_manifest": "sha256:e8d4a1ec0ebdc43839d81c1ba984cdc51cec5fde776340c60fd8c890f41d2684",
+  "docker": "29.1.3",
+  "checks": {
+    "approved": 500,
+    "files": 1001,
+    "foreign_keys": "ok",
+    "references": 10,
+    "schema_version": 4,
+    "sqlite_integrity": "ok",
+    "subjects": 2,
+    "submissions": 1000,
+    "submissions_sha256": "605ae60faf3ea993734e8c595af4bfd2961c688e481763cdc0e80bae1d6acac9"
+  },
+  "archive_bytes": 30027776,
+  "backup_seconds": 3.234,
+  "backup_point_age_at_restore_seconds": 3.911,
+  "restore_to_smoke_seconds": 5.218,
+  "restore_through_all_http_reads_seconds": 7.781,
+  "http_submission_reads": 1000,
+  "http_pdf_reads": 1000,
+  "approved_results_matched": 500,
+  "reference_hashes_matched": 10,
+  "pdf_sha256": "bcd4b5e89ed8254ef6ad9b0424c175cb2d2d3e69c8f6a091e0335a65d223e742",
+  "assignment_drafts_matched": 1,
+  "external_ai_calls": 0,
+  "source_stopped_during_restore": true,
+  "off_host_storage_tested": false
+}

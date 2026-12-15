@@ -82,14 +82,14 @@ function InvitePanel({ subjectTitle, inviteCode }: { subjectTitle: string; invit
 }
 
 export function SubjectPage({ id, user }: { id: number; user: User }) {
-  const { data, error, refresh } = useData<{ subject: Subject; assignments: Listed[] }>('subjects/' + id)
+  const { data, error, refresh } = useData<{ subject: Subject; assignments: Listed[]; has_assignment_draft?: boolean }>('subjects/' + id)
   const isTeacher = user.role === 'teacher'
   useFadeScreen(!!data)
   if (!data) return <Load error={error} retry={refresh} />
   const { subject, assignments } = data
   const publishLink = (
     <Link to="/classroom/subjects/$id/assignments/create" params={{ id: String(id) }}>
-      <Plus className="size-4" /> Создать задание
+      <Plus className="size-4" /> {data.has_assignment_draft ? 'Продолжить черновик' : 'Создать задание'}
     </Link>
   )
   return (
@@ -101,7 +101,7 @@ export function SubjectPage({ id, user }: { id: number; user: User }) {
           {isTeacher && <Button className="h-11 w-full md:hidden" asChild>{publishLink}</Button>}
           {assignments.length === 0 ? (
             <FadeUp i={3}><EmptyState icon={Inbox}>
-              Заданий пока нет{isTeacher ? ' — нажмите «+ Создать задание»' : ''}
+              Заданий пока нет{isTeacher && !data.has_assignment_draft ? ' — нажмите «+ Создать задание»' : ''}
             </EmptyState></FadeUp>
           ) : assignments.map((assignment, idx) => <AssignmentCard key={assignment.id} assignment={assignment} step={idx + 3} />)}
         </div>
