@@ -1,0 +1,2 @@
+# PDF-01 records the SHA-256 of this input including its line endings.
+manifest.json -text !eol whitespace=trailing-space,space-before-tab,cr-at-eol

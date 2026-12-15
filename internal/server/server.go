@@ -155,6 +155,7 @@ func (a *App) Routes(front http.Handler) http.Handler {
 	private("POST /api/subjects/join", a.join)
 	private("GET /api/subjects/{id}", a.subject)
 	private("POST /api/subjects/{id}/assignments", a.publish)
+	private("GET /api/subjects/{id}/assignment-draft", a.assignmentDraft)
 	private("GET /api/assignments/{id}", a.assignment)
 	private("GET /api/assignments/{id}/reference", a.reference)
 	private("POST /api/assignments/{id}/submissions", a.submit)

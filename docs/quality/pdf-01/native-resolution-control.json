@@ -1,0 +1,738 @@
+{
+  "test": "PDF-01",
+  "utc": "2026-12-11T15:02:55.782736+00:00",
+  "system": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "dpi": 180,
+  "language": "eng",
+  "oem": 1,
+  "psm": 7,
+  "tesseract": "tesseract 5.3.0",
+  "poppler": "pdftoppm version 22.12.0",
+  "ocr_model_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "input_manifest_sha256": "8dca2b0475e93c5f48f417a33270bb2cb0eb664fa6c5c47bb8deed18bb60af85",
+  "files": [
+    {
+      "file": "01-arithmetic.pdf",
+      "before": {
+        "bytes": 338202,
+        "pages": 1,
+        "sha256": "c81f930dd41c7ef0cdbb66956a9f97767f89446062a097a939da857b63de3f2c",
+        "text_layer": false
+      },
+      "after": {
+        "bytes": 200796,
+        "pages": 1,
+        "sha256": "6d39f4ff188e4e51dc71434e0133ad37b128ad03be98251bd4bac1da3603dd82",
+        "text_layer": false
+      },
+      "compression": {
+        "file": "01-arithmetic.pdf",
+        "source_sha256_before": "c81f930dd41c7ef0cdbb66956a9f97767f89446062a097a939da857b63de3f2c",
+        "source_sha256_after": "c81f930dd41c7ef0cdbb66956a9f97767f89446062a097a939da857b63de3f2c",
+        "compression_accepted": true
+      },
+      "symbols": 22,
+      "correct_before": 22,
+      "correct_after": 22,
+      "accuracy_before_pct": 100.0,
+      "accuracy_after_pct": 100.0,
+      "loss_pp": 0.0,
+      "checks": {
+        "compress_accepted": true,
+        "source_unchanged": true,
+        "source_within_limit": true,
+        "copy_smaller_and_within_limit": true,
+        "pages_preserved": true,
+        "only_raster": true,
+        "loss_at_most_5pp": true
+      },
+      "passed": true,
+      "fragments": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "37 + 18 = 55",
+          "symbols": 8,
+          "before": {
+            "raw": "37+18=55",
+            "normalized": "37+18=55",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "fd0bbb4d208e44d89ce7df3d971d633dd9d9b0ecd6699cd0f58e54b55894e17b"
+          },
+          "after": {
+            "raw": "37+18=55",
+            "normalized": "37+18=55",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "13b300284f68580b16f6a193ccf993e3527c2dd96aade7115159ba917e6cf786"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "72 - 28 = 44",
+          "symbols": 8,
+          "before": {
+            "raw": "72-28 =44",
+            "normalized": "72-28=44",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "b94f532d1996affa7299bf7c0c89687ccfba23233d7cb135f0d7d60d074c4dee"
+          },
+          "after": {
+            "raw": "72-28 =44",
+            "normalized": "72-28=44",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "2e2bcf101a4cdf56aabb8488cd2b3a2378974d72d19b407a4b39f3cb278d00fd"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "6 * 7 = 42",
+          "symbols": 6,
+          "before": {
+            "raw": "6* 7 = 42",
+            "normalized": "6*7=42",
+            "edit_distance": 0,
+            "correct": 6,
+            "crop_sha256": "abffb459319304cf48d16faeddc3d32fda8b21a9c7f00d1209b6d8bd68a70891"
+          },
+          "after": {
+            "raw": "6* 7 = 42",
+            "normalized": "6*7=42",
+            "edit_distance": 0,
+            "correct": 6,
+            "crop_sha256": "6fd4a7bba726cdd08f06c5c15f3d8637ba85b7637f6a3f947f860fe4d3c3b5e2"
+          }
+        }
+      ]
+    },
+    {
+      "file": "02-fractions.pdf",
+      "before": {
+        "bytes": 367277,
+        "pages": 1,
+        "sha256": "1183044a29e6e3016f6a0bf3285204c89b1b9504f6ff03b9c61f7914cd49386d",
+        "text_layer": false
+      },
+      "after": {
+        "bytes": 219667,
+        "pages": 1,
+        "sha256": "fe16ede5ae44a0d594e374be09987cb047a80f4423eb9074405b0768f4e14df5",
+        "text_layer": false
+      },
+      "compression": {
+        "file": "02-fractions.pdf",
+        "source_sha256_before": "1183044a29e6e3016f6a0bf3285204c89b1b9504f6ff03b9c61f7914cd49386d",
+        "source_sha256_after": "1183044a29e6e3016f6a0bf3285204c89b1b9504f6ff03b9c61f7914cd49386d",
+        "compression_accepted": true
+      },
+      "symbols": 27,
+      "correct_before": 27,
+      "correct_after": 27,
+      "accuracy_before_pct": 100.0,
+      "accuracy_after_pct": 100.0,
+      "loss_pp": 0.0,
+      "checks": {
+        "compress_accepted": true,
+        "source_unchanged": true,
+        "source_within_limit": true,
+        "copy_smaller_and_within_limit": true,
+        "pages_preserved": true,
+        "only_raster": true,
+        "loss_at_most_5pp": true
+      },
+      "passed": true,
+      "fragments": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "(12 + 6) / 3 = 6",
+          "symbols": 10,
+          "before": {
+            "raw": "(12+ 6)/3=6",
+            "normalized": "(12+6)/3=6",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "9afde07145e0ef3265a4b899f09cb151f1b4fa5f543c4e5563f3916368f4290c"
+          },
+          "after": {
+            "raw": "(12 + 6)/3=6",
+            "normalized": "(12+6)/3=6",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "e839e42f078dca8aa5e33f4e22fcadb3b3c6a7ba45ab66fb17a94c7e27677c6e"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "3 / 4 + 1 / 4 = 1",
+          "symbols": 9,
+          "before": {
+            "raw": "3/4+1/4=1",
+            "normalized": "3/4+1/4=1",
+            "edit_distance": 0,
+            "correct": 9,
+            "crop_sha256": "f5daf680471c2d36cf1198711ac50e3ea6a0b0f1ad50a0e8b12fb07b2aa8e8d1"
+          },
+          "after": {
+            "raw": "3/4+1/4=1",
+            "normalized": "3/4+1/4=1",
+            "edit_distance": 0,
+            "correct": 9,
+            "crop_sha256": "ef1c8c3979dca599c7bb7f2872e145dade0a93f2bc31fc9948904ec3ae3d1e81"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "14 / 2 - 3 = 4",
+          "symbols": 8,
+          "before": {
+            "raw": "14/2-3=4",
+            "normalized": "14/2-3=4",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "e35afc501bbcbeff35e2d689cc09cd1903c4c65531163c93ed946a72cb518595"
+          },
+          "after": {
+            "raw": "14/2-3=4",
+            "normalized": "14/2-3=4",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "7eb8e3c3dc1b50f23ea896ca878f68ffbae205612b0afefaac81237578be6102"
+          }
+        }
+      ]
+    },
+    {
+      "file": "03-equations.pdf",
+      "before": {
+        "bytes": 323780,
+        "pages": 1,
+        "sha256": "21fbb6bfdaac47a1d3e3acdccddf9adf73ef49bf7aa22a85c6b78d692f5904a0",
+        "text_layer": false
+      },
+      "after": {
+        "bytes": 189702,
+        "pages": 1,
+        "sha256": "48a2a0c2c8fdb54fec33f1451e02103ff7a1e0b5359bbb65f62773d30d07c9d0",
+        "text_layer": false
+      },
+      "compression": {
+        "file": "03-equations.pdf",
+        "source_sha256_before": "21fbb6bfdaac47a1d3e3acdccddf9adf73ef49bf7aa22a85c6b78d692f5904a0",
+        "source_sha256_after": "21fbb6bfdaac47a1d3e3acdccddf9adf73ef49bf7aa22a85c6b78d692f5904a0",
+        "compression_accepted": true
+      },
+      "symbols": 15,
+      "correct_before": 7,
+      "correct_after": 7,
+      "accuracy_before_pct": 46.667,
+      "accuracy_after_pct": 46.667,
+      "loss_pp": 0.0,
+      "checks": {
+        "compress_accepted": true,
+        "source_unchanged": true,
+        "source_within_limit": true,
+        "copy_smaller_and_within_limit": true,
+        "pages_preserved": true,
+        "only_raster": true,
+        "loss_at_most_5pp": true
+      },
+      "passed": true,
+      "fragments": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "3x + 5 = 20",
+          "symbols": 7,
+          "before": {
+            "raw": "3x +5=20",
+            "normalized": "3x+5=20",
+            "edit_distance": 0,
+            "correct": 7,
+            "crop_sha256": "de6662f5636e26870f0c48073ee61ba512d15e94aa0c5677cdbdd0c00e558964"
+          },
+          "after": {
+            "raw": "3x +5=20",
+            "normalized": "3x+5=20",
+            "edit_distance": 0,
+            "correct": 7,
+            "crop_sha256": "20a2a33d17f32c2be23f20d91c0b587901140236a34cfe2f946553c76cd5c803"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "3x = 15",
+          "symbols": 5,
+          "before": {
+            "raw": "Spe I15)",
+            "normalized": "SpeI15)",
+            "edit_distance": 5,
+            "correct": 0,
+            "crop_sha256": "c59a9c6f68830d5c62d3c1f2a0bbbbf039928503396a89121bec63f8e2fa1ca5"
+          },
+          "after": {
+            "raw": "Eph — 15)",
+            "normalized": "Eph—15)",
+            "edit_distance": 5,
+            "correct": 0,
+            "crop_sha256": "91b197158cacdaf60e9f18ffdfdd6e00f928788d335659a0af6f405da084b1d9"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "x = 5",
+          "symbols": 3,
+          "before": {
+            "raw": "a",
+            "normalized": "a",
+            "edit_distance": 3,
+            "correct": 0,
+            "crop_sha256": "6c026ea2d293f6efaf8ea208374bab5963082d5bc44f56f59b74a43ff20fe52b"
+          },
+          "after": {
+            "raw": "a",
+            "normalized": "a",
+            "edit_distance": 3,
+            "correct": 0,
+            "crop_sha256": "dd5efb5f58dcad9f1c108eeef56d79f7bcbd4d9d1176817b2f88b99604a92ddc"
+          }
+        }
+      ]
+    },
+    {
+      "file": "04-brackets.pdf",
+      "before": {
+        "bytes": 725875,
+        "pages": 2,
+        "sha256": "9cb4c1600e77da84a6576ccf884f982cf8f52b82cc378246e83d8022d8221871",
+        "text_layer": false
+      },
+      "after": {
+        "bytes": 428864,
+        "pages": 2,
+        "sha256": "b95c2f220bfcf1f4f2f69dcc96933e93740710dc7a6e358e847a2a97c8137644",
+        "text_layer": false
+      },
+      "compression": {
+        "file": "04-brackets.pdf",
+        "source_sha256_before": "9cb4c1600e77da84a6576ccf884f982cf8f52b82cc378246e83d8022d8221871",
+        "source_sha256_after": "9cb4c1600e77da84a6576ccf884f982cf8f52b82cc378246e83d8022d8221871",
+        "compression_accepted": true
+      },
+      "symbols": 53,
+      "correct_before": 53,
+      "correct_after": 53,
+      "accuracy_before_pct": 100.0,
+      "accuracy_after_pct": 100.0,
+      "loss_pp": 0.0,
+      "checks": {
+        "compress_accepted": true,
+        "source_unchanged": true,
+        "source_within_limit": true,
+        "copy_smaller_and_within_limit": true,
+        "pages_preserved": true,
+        "only_raster": true,
+        "loss_at_most_5pp": true
+      },
+      "passed": true,
+      "fragments": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "3 * (7 + 5) = 36",
+          "symbols": 10,
+          "before": {
+            "raw": "3*(7 +5) = 36",
+            "normalized": "3*(7+5)=36",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "eb6272ba7c67f3261ad1a157b6c66410f36efb58d5253bd62623a4a1d31affef"
+          },
+          "after": {
+            "raw": "3* (7+ 5) = 36",
+            "normalized": "3*(7+5)=36",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "d48f671e2e12978629a85d661a0f24afeabee0ff24a385bb98ce1686be10451b"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "3 * 7 + 3 * 5 = 36",
+          "symbols": 10,
+          "before": {
+            "raw": "3*7+3*5= 36",
+            "normalized": "3*7+3*5=36",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "29f640fcbd65160a8c744f14344f6f97434055564d89d64bb275a601ef21fce1"
+          },
+          "after": {
+            "raw": "3*7+3*5= 36",
+            "normalized": "3*7+3*5=36",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "cfbf980a3a7580f8d276a702e3cfa3d755c1bb1f0086b0e214e6e210e67afaa9"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "21 + 15 = 36",
+          "symbols": 8,
+          "before": {
+            "raw": "21+ 15 = 36",
+            "normalized": "21+15=36",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "44ef94e42e31ff873675b4ddbcccbbf4b56c589d62058a1a2059d4c79a756fa0"
+          },
+          "after": {
+            "raw": "21+ 15 = 36",
+            "normalized": "21+15=36",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "258f04ec65e2be5a3e71a4bd25291c0bc57c27cc0e7ea03867bb2ae39f7a7747"
+          }
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "(16 - 4) / 4 = 3",
+          "symbols": 10,
+          "before": {
+            "raw": "(16-4)/4=3",
+            "normalized": "(16-4)/4=3",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "79a56de1f9d2bed66f64eb49c24428d43dc56bc604be17a47d0353c919ded121"
+          },
+          "after": {
+            "raw": "(16-4)/4=3",
+            "normalized": "(16-4)/4=3",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "72f1d0d19869780139881263c07b617f01c7943e7437a2849071db9a081a2309"
+          }
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "16 / 4 - 4 / 4 = 3",
+          "symbols": 10,
+          "before": {
+            "raw": "16/4-4/4=3",
+            "normalized": "16/4-4/4=3",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "a51a8a2c9df27d53dc97aa2f0acb637671907883dfb110034f0f7459e95bf94c"
+          },
+          "after": {
+            "raw": "16/4-4/4=3",
+            "normalized": "16/4-4/4=3",
+            "edit_distance": 0,
+            "correct": 10,
+            "crop_sha256": "eaa8dd94c1fd22867d10b7a453d03a63b8b650d26579974fd32bdff5659161ce"
+          }
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "4 - 1 = 3",
+          "symbols": 5,
+          "before": {
+            "raw": "4-1=3",
+            "normalized": "4-1=3",
+            "edit_distance": 0,
+            "correct": 5,
+            "crop_sha256": "0c793290463b42dde6f6645af6bfad06a621e63b163d0179092794590294c941"
+          },
+          "after": {
+            "raw": "4-1=3",
+            "normalized": "4-1=3",
+            "edit_distance": 0,
+            "correct": 5,
+            "crop_sha256": "d84a1b23ea84553c61aa51556480af955c06fc45d7103f25a6b7f619988316e0"
+          }
+        }
+      ]
+    },
+    {
+      "file": "05-substitution.pdf",
+      "before": {
+        "bytes": 618207,
+        "pages": 2,
+        "sha256": "e1abf8f77cbc62e44986bebcee499f79d9baf3f7a1969a7d7136ff4ef80e1ac6",
+        "text_layer": false
+      },
+      "after": {
+        "bytes": 362694,
+        "pages": 2,
+        "sha256": "b85b180504726b718a58e3a0cb467c0a1048be270f7e617bb106540a69be7928",
+        "text_layer": false
+      },
+      "compression": {
+        "file": "05-substitution.pdf",
+        "source_sha256_before": "e1abf8f77cbc62e44986bebcee499f79d9baf3f7a1969a7d7136ff4ef80e1ac6",
+        "source_sha256_after": "e1abf8f77cbc62e44986bebcee499f79d9baf3f7a1969a7d7136ff4ef80e1ac6",
+        "compression_accepted": true
+      },
+      "symbols": 33,
+      "correct_before": 33,
+      "correct_after": 33,
+      "accuracy_before_pct": 100.0,
+      "accuracy_after_pct": 100.0,
+      "loss_pp": 0.0,
+      "checks": {
+        "compress_accepted": true,
+        "source_unchanged": true,
+        "source_within_limit": true,
+        "copy_smaller_and_within_limit": true,
+        "pages_preserved": true,
+        "only_raster": true,
+        "loss_at_most_5pp": true
+      },
+      "passed": true,
+      "fragments": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "2x + 3 = 11",
+          "symbols": 7,
+          "before": {
+            "raw": "2x+3=11",
+            "normalized": "2x+3=11",
+            "edit_distance": 0,
+            "correct": 7,
+            "crop_sha256": "b5bf3ce812739ccd7465ecd0b415838c18d459b56fb9da451a27d2b401fa9059"
+          },
+          "after": {
+            "raw": "2x+3=11",
+            "normalized": "2x+3=11",
+            "edit_distance": 0,
+            "correct": 7,
+            "crop_sha256": "061e189450b159eeb038cc103b609f2ae88c73d5337f1381df1e56ca01e26f30"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "2x = 8",
+          "symbols": 4,
+          "before": {
+            "raw": "2x = 8",
+            "normalized": "2x=8",
+            "edit_distance": 0,
+            "correct": 4,
+            "crop_sha256": "32e25c70fa69851238d6199f149d8dbb75d9418ae6e24eba589184925f0ba290"
+          },
+          "after": {
+            "raw": "2x = 8",
+            "normalized": "2x=8",
+            "edit_distance": 0,
+            "correct": 4,
+            "crop_sha256": "554d99ae792df0bea025ad09edc4c593d805a95939ca8cc8eb8f2f30715e88d2"
+          }
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "x = 4",
+          "symbols": 3,
+          "before": {
+            "raw": "x=4",
+            "normalized": "x=4",
+            "edit_distance": 0,
+            "correct": 3,
+            "crop_sha256": "263b3a882f73ca9db5beeafe593edf5eb34811570c1ec3ea47b614d76ac3df98"
+          },
+          "after": {
+            "raw": "x=4",
+            "normalized": "x=4",
+            "edit_distance": 0,
+            "correct": 3,
+            "crop_sha256": "27bb258864ad898ac1ce02a979d75267e75acfa9d5674ada9258fbf0be542c5d"
+          }
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "2 * 4 + 3 = 11",
+          "symbols": 8,
+          "before": {
+            "raw": "2*4+3=11",
+            "normalized": "2*4+3=11",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "35f167dc9ebfdf27383a9e73b483c5ef44733ce25834974782d6470585dc72ca"
+          },
+          "after": {
+            "raw": "2*4+3=11",
+            "normalized": "2*4+3=11",
+            "edit_distance": 0,
+            "correct": 8,
+            "crop_sha256": "a9d17eb7acff3ed55ad82a05fd6c1ca86df54d1b9a3c0806c3fd5f6221e1f1f1"
+          }
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "8 + 3 = 11",
+          "symbols": 6,
+          "before": {
+            "raw": "8+3=11",
+            "normalized": "8+3=11",
+            "edit_distance": 0,
+            "correct": 6,
+            "crop_sha256": "e5ea04aaf9e02e2eed2dd4a73a1227ad0204741782b224006a0991d34c35f7f4"
+          },
+          "after": {
+            "raw": "8+3=11",
+            "normalized": "8+3=11",
+            "edit_distance": 0,
+            "correct": 6,
+            "crop_sha256": "14f673c60419283bfdb707a957b6f6c1b80d5c6c7193a4e436fda3a6723e001a"
+          }
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "11 = 11",
+          "symbols": 5,
+          "before": {
+            "raw": "11 =11",
+            "normalized": "11=11",
+            "edit_distance": 0,
+            "correct": 5,
+            "crop_sha256": "6e32f6aa1427df8902404d8bb4527756a715668bd75d55ccd9393dc4cf7c04bb"
+          },
+          "after": {
+            "raw": "11 =11",
+            "normalized": "11=11",
+            "edit_distance": 0,
+            "correct": 5,
+            "crop_sha256": "175cef4803e1b0ecefc10ad1ba5de83e3887addbab1eacf8f1d37854caa59c67"
+          }
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

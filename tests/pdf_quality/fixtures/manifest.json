@@ -1,0 +1,284 @@
+{
+  "pillow": "13.0.0",
+  "reportlab": "4.4.9",
+  "raster_px": [
+    2400,
+    3000
+  ],
+  "page_pt": [
+    480,
+    600
+  ],
+  "cases": [
+    {
+      "file": "01-arithmetic.pdf",
+      "pages": 1,
+      "font": "Vera.ttf",
+      "font_sha256": "c4c45690b345435b2cba52ecabe275f05e49b389b39fe68ad03afbb551288d3d",
+      "font_pt": 24,
+      "tilt_deg": 0.0,
+      "ink_gray": 34,
+      "sha256": "c81f930dd41c7ef0cdbb66956a9f97767f89446062a097a939da857b63de3f2c",
+      "regions": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "37 + 18 = 55"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "72 - 28 = 44"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "6 * 7 = 42"
+        }
+      ]
+    },
+    {
+      "file": "02-fractions.pdf",
+      "pages": 1,
+      "font": "Vera.ttf",
+      "font_sha256": "c4c45690b345435b2cba52ecabe275f05e49b389b39fe68ad03afbb551288d3d",
+      "font_pt": 21,
+      "tilt_deg": 0.6,
+      "ink_gray": 52,
+      "sha256": "1183044a29e6e3016f6a0bf3285204c89b1b9504f6ff03b9c61f7914cd49386d",
+      "regions": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "(12 + 6) / 3 = 6"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "3 / 4 + 1 / 4 = 1"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "14 / 2 - 3 = 4"
+        }
+      ]
+    },
+    {
+      "file": "03-equations.pdf",
+      "pages": 1,
+      "font": "VeraIt.ttf",
+      "font_sha256": "2adc684d518f45232c4ad1f56522f5a82a6904c31940373e1b7030beee20fb3a",
+      "font_pt": 24,
+      "tilt_deg": -0.8,
+      "ink_gray": 44,
+      "sha256": "21fbb6bfdaac47a1d3e3acdccddf9adf73ef49bf7aa22a85c6b78d692f5904a0",
+      "regions": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "3x + 5 = 20"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "3x = 15"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "x = 5"
+        }
+      ]
+    },
+    {
+      "file": "04-brackets.pdf",
+      "pages": 2,
+      "font": "VeraBd.ttf",
+      "font_sha256": "cc037385e4d55bfde89b13e03091ee93bf40c0c52ddd391ff031ab276f13b8e9",
+      "font_pt": 20,
+      "tilt_deg": 0.3,
+      "ink_gray": 60,
+      "sha256": "9cb4c1600e77da84a6576ccf884f982cf8f52b82cc378246e83d8022d8221871",
+      "regions": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "3 * (7 + 5) = 36"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "3 * 7 + 3 * 5 = 36"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "21 + 15 = 36"
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "(16 - 4) / 4 = 3"
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "16 / 4 - 4 / 4 = 3"
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "4 - 1 = 3"
+        }
+      ]
+    },
+    {
+      "file": "05-substitution.pdf",
+      "pages": 2,
+      "font": "Vera.ttf",
+      "font_sha256": "c4c45690b345435b2cba52ecabe275f05e49b389b39fe68ad03afbb551288d3d",
+      "font_pt": 18,
+      "tilt_deg": -0.5,
+      "ink_gray": 76,
+      "sha256": "e1abf8f77cbc62e44986bebcee499f79d9baf3f7a1969a7d7136ff4ef80e1ac6",
+      "regions": [
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "2x + 3 = 11"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "2x = 8"
+        },
+        {
+          "page": 1,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "x = 4"
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            90,
+            410,
+            60
+          ],
+          "reference": "2 * 4 + 3 = 11"
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            167,
+            410,
+            60
+          ],
+          "reference": "8 + 3 = 11"
+        },
+        {
+          "page": 2,
+          "box_pt": [
+            34,
+            244,
+            410,
+            60
+          ],
+          "reference": "11 = 11"
+        }
+      ]
+    }
+  ]
+}

@@ -3,9 +3,9 @@ on:
   workflow_call:
     secrets:
       KT_DEPLOY_KEY:
-        required: true
+        required: false
       KT_SSH_KNOWN_HOSTS:
-        required: true
+        required: false
 permissions: {}
 
 jobs:
@@ -73,6 +73,7 @@ jobs:
           if-no-files-found: ignore
 
   deploy:
+    if: vars.KT_REMOTE_DEPLOY_ENABLED == 'true'
     needs: package
     runs-on: ubuntu-24.04
     timeout-minutes: 60
