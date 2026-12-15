@@ -89,6 +89,11 @@ def seed(host):
 
 
 def publish_local(label, repo, role, folder):
+    if sys.platform.startswith("linux"):
+        # A local Linux runner shares its loopback registry with its Docker daemon.
+        docker("push", label)
+        refs = json.loads(docker("image", "inspect", label))[0]["RepoDigests"]
+        return next(ref.split("@", 1)[1] for ref in refs if ref.startswith(repo + "@"))
     # Docker Desktop's engine and the Windows host have different loopback interfaces.
     # Send the original Linux OCI manifest and blobs from the host to its private registry.
     filename = folder / "transport.tar"
@@ -202,7 +207,7 @@ def run(old_image, new_image, out):
             if stale["error"] != "stale delivery sequence" or not stale["traffic_ready"]:
                 raise AssertionError("stale delivery was not rejected before cutover")
             failed = controller(config, "promote", *bad[:2], "3", expect=1)
-            if failed["active"] != new[0] or not failed["traffic_ready"]:
+            if failed.get("failed_stage") != "start-and-smoke" or failed["active"] != new[0] or not failed["traffic_ready"]:
                 raise AssertionError("failed release did not recover the last known good image")
             smoke(host.base, canary)
             headers, _ = request(host.base, "/api/login", 200, {"login": fixture["login"], "password": fixture["password"]})
@@ -236,7 +241,7 @@ def run(old_image, new_image, out):
             if not rejected["traffic_ready"] or "checksum mismatch" not in rejected["error"]:
                 raise AssertionError("corrupt snapshot was not rejected before cutover")
             smoke(recovered_host.base, canary)
-            report = {"at": now().isoformat(), "profile": "isolated Docker Desktop; synthetic data; loopback registry",
+            report = {"at": now().isoformat(), "profile": "isolated local Docker; synthetic data; loopback registry",
                       "docker": docker("version", "--format", "{{.Server.Version}}"), "registry": REGISTRY,
                       "application_cpus": 2, "operator_stop_start_recover": "passed",
                       "application_memory_bytes": 4294967296, "external_ai_calls": 0,
@@ -249,7 +254,8 @@ def run(old_image, new_image, out):
                       "archive_bytes": (copy_dir / "data.tar").stat().st_size - len(b"drill-corruption"),
                       "cold_start_seconds": initial["seconds"], "backup_cycle_seconds": saved["seconds"],
                       "upgrade_seconds": upgraded["seconds"], "stale_delivery_result": stale["status"],
-                      "failed_deploy_exit": 1, "automatic_recovery_seconds_including_timeout": failed["seconds"],
+                      "failed_deploy_exit": 1, "failed_deploy_stage": failed["failed_stage"],
+                      "automatic_recovery_seconds_including_timeout": failed["seconds"],
                       "previous_digest_restored": True, "manual_rollback_seconds": rolled["seconds"],
                       "new_volume_restore_seconds": restored["seconds"],
                       "teacher_subject_reference_pdf_approved_grade_smoke": "passed",

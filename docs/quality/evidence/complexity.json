@@ -14,12 +14,6 @@
       "complexity": 22
     },
     {
-      "source": "internal/server/assignments.go",
-      "line": 96,
-      "function": "(*App).publish",
-      "complexity": 20
-    },
-    {
       "source": "internal/email/smtp.go",
       "line": 15,
       "function": "sendMail",
@@ -27,13 +21,13 @@
     },
     {
       "source": "internal/pdf/pdf_check.go",
-      "line": 251,
+      "line": 250,
       "function": "parseReport",
       "complexity": 16
     },
     {
       "source": "internal/pdf/pdf_shrink.go",
-      "line": 168,
+      "line": 198,
       "function": "shrinkImageObject",
       "complexity": 16
     },

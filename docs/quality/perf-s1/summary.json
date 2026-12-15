@@ -1,0 +1,30 @@
+{
+  "date_utc": "2026-12-11T15:24:00.462435+00:00",
+  "source": "sha256:05a1066780a3572cd84b8a8c8a003c71295123c83b369e23240c805169d8ea43",
+  "environment": "Docker, 2 vCPU / 4 GiB",
+  "timer": {
+    "name": "perf_counter",
+    "resolution_s": 1e-07
+  },
+  "profile": {
+    "teachers": 2,
+    "students": 100,
+    "assignments": 10,
+    "submissions": 1000,
+    "warmup_s": 120,
+    "sample_s": 300,
+    "rps": 10,
+    "warmup_errors": 0
+  },
+  "waiting": {
+    "n": 1500,
+    "p95_ms": 49.245,
+    "errors": 0
+  },
+  "approved": {
+    "n": 1500,
+    "p95_ms": 45.738,
+    "errors": 0
+  },
+  "within_threshold": true
+}

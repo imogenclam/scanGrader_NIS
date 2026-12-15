@@ -88,8 +88,40 @@ jobs:
     permissions:
       contents: read
 
-  delivery:
+  release-trial:
     needs: [check, quality]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PREVIOUS: 439488e45752fc951764adfce54fd30869b34bbd
+      CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build both revisions and rehearse delivery on this runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          previous_dir=$(mktemp -d)
+          git archive "$PREVIOUS" | tar -xf - -C "$previous_dir"
+          docker build --platform linux/amd64 --provenance=false -t scangrader-trial:previous "$previous_dir"
+          docker build --platform linux/amd64 --provenance=false -t scangrader-trial:candidate .
+          mkdir -p test-results/trial
+          python3 -B ops/drill.py --previous scangrader-trial:previous --candidate scangrader-trial:candidate --output test-results/trial/drill.json
+          printf '%s\n' "$CANDIDATE" > test-results/trial/commit-sha.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: delivery-trial-${{ github.event.pull_request.head.sha || github.sha }}
+          path: test-results/trial/
+          if-no-files-found: warn
+
+  delivery:
+    needs: [check, quality, release-trial]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/delivery.yml
     secrets:

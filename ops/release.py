@@ -9,9 +9,11 @@ import re
 import shlex
 import subprocess
 import sys
+import tarfile
+import tempfile
 import time
 import uuid
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from smoke import smoke
 from snapshot import sha256, verify_archive
@@ -45,6 +47,31 @@ def docker(*args, stdin=None, stdout=None):
         # Docker errors can contain environment values and private filesystem paths.
         raise RuntimeError(f"docker {args[0]} failed (exit {result.returncode})")
     return result.stdout.decode().strip() if stdout is None else None
+
+
+def archive_entries(stream):
+    entries = {}
+    with tarfile.open(fileobj=stream, mode="r|") as archive:
+        for item in archive:
+            path = PurePosixPath(item.name)
+            if path.is_absolute() or ".." in path.parts or path in entries:
+                raise ValueError("invalid or duplicate restored path")
+            properties = (item.mode, item.uid, item.gid)
+            if item.isdir():
+                entries[path] = ("dir", *properties)
+            elif item.isfile():
+                with archive.extractfile(item) as payload:
+                    entries[path] = ("file", *properties, item.size, item.mtime, sha256(payload))
+            else:
+                raise ValueError("unsupported restored entry")
+    return entries
+
+
+class ReleaseFailure(RuntimeError):
+    def __init__(self, message, stage, cause):
+        super().__init__(message)
+        self.stage = stage
+        self.cause_type = type(cause).__name__
 
 
 @contextlib.contextmanager
@@ -129,16 +156,26 @@ class Host:
     def tar(self, image, volume, mode, path):
         self.volume(volume)
         exporting = mode == "create"
-        readonly = mode != "extract"
-        opts = ["-cf", "-"] if exporting else (["-xpf", "-"] if mode == "extract" else ["-df", "-"])
-        mount = f"type=volume,src={volume},dst=/data" + (",readonly" if readonly else "")
+        mount = f"type=volume,src={volume},dst=/data" + ("" if mode == "extract" else ",readonly")
+        command = ["run", "--rm", "-i", "--pull", "never", "--network", "none", "--user", "0",
+                   "--mount", mount, "--entrypoint", "tar", image, "--numeric-owner", "-C", "/data"]
+        if mode == "compare":
+            # BusyBox can create and extract tar files. Read the actual destination back independently.
+            with tempfile.TemporaryFile(dir=path.parent) as actual, path.open("rb") as expected:
+                docker(*command, "-cf", "-", ".", stdout=actual)
+                actual.seek(0)
+                if archive_entries(expected) != archive_entries(actual):
+                    raise ValueError("restored volume differs from backup")
+            return
+        if mode not in ("create", "extract"):
+            raise ValueError("unsupported tar operation")
         with path.open("wb" if exporting else "rb") as stream:
-            docker("run", "--rm", "-i", "--pull", "never", "--network", "none", "--user", "0",
-                   "--mount", mount, "--entrypoint", "tar", image, "--numeric-owner", "-C", "/data",
-                   *opts, *(["."] if exporting else []), **({"stdout": stream} if exporting else {"stdin": stream}))
             if exporting:
+                docker(*command, "-cf", "-", ".", stdout=stream)
                 stream.flush()
                 os.fsync(stream.fileno())
+            else:
+                docker(*command, "-xpf", "-", stdin=stream)
 
     def backup(self, active):
         at = now()
@@ -224,22 +261,31 @@ class Host:
 
             write(self.pending, {"operation": action, "at": now().isoformat()})
             self.ready.unlink(missing_ok=True)
+            stage = "stop-active"
             try:
                 self.stop()
+                stage = "backup-active"
                 before = self.backup(old) if old else None
                 if action == "backup":
+                    stage = "reopen-active"
                     self.reopen()
                     return {"snapshot": before, "checks": read(self.backups / before / "manifest.json")["checks"]}
                 if action == "promote" and before:
+                    stage = "verify-snapshot"
                     source = self.snapshot(before)
+                stage = "create-volume"
                 volume = self.name + "-data-" + uuid.uuid4().hex
                 docker("volume", "create", "--label", LABEL + "=" + self.name, volume)
                 if source:
                     archive, manifest = source
+                    stage = "extract-volume"
                     self.tar(manifest["image"], volume, "extract", archive)
+                    stage = "compare-volume"
                     self.tar(manifest["image"], volume, "compare", archive)
                 active = {"image": image, "revision": revision, "volume": volume}
+                stage = "start-and-smoke"
                 self.start(active)
+                stage = "record-release"
                 updated = {"active": active, "sequence": sequence, "rollback": before,
                            "previous_image": old["image"] if old else None}
                 write(self.live, updated)
@@ -250,9 +296,10 @@ class Host:
                 try:
                     self.reopen()
                 except Exception:
-                    raise RuntimeError("operation and recovery failed; traffic closed; inspect host and run recover") from error
-                raise RuntimeError("operation failed; verified active release reopened" if old else
-                                   "first release failed; traffic closed") from error
+                    raise ReleaseFailure("operation and recovery failed; traffic closed; inspect host and run recover",
+                                         stage, error) from error
+                raise ReleaseFailure("operation failed; verified active release reopened" if old else
+                                     "first release failed; traffic closed", stage, error) from error
 
 
 def main():
@@ -290,6 +337,8 @@ def main():
         report = {"status": "failed", "operation": action, "at": now().isoformat(), "error": str(error),
                   "active": (host.data().get("active") or {}).get("image"), "traffic_ready": host.ready.exists(),
                   "seconds": round(time.monotonic() - started, 3)}
+        if isinstance(error, ReleaseFailure):
+            report.update(failed_stage=error.stage, cause_type=error.cause_type)
         print(json.dumps(report), flush=True)
         return 1
     print(json.dumps({"status": "passed", "operation": action, "at": now().isoformat(),

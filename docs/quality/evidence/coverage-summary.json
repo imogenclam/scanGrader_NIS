@@ -1,33 +1,33 @@
 {
-  "source_sha256_lf": "c2cc0ae94a8ff8bd0788c9e2efa1669bd8481a5839ff35339209210aa0dbcfbd",
-  "files": 133,
+  "source_sha256_lf": "c459d904ffa942a73334ab72159ccf82e81c966fa38fc87a1a30c1c3eae270a8",
+  "files": 138,
   "coverage": {
     "Go": {
-      "covered": 1711,
-      "executable": 2243,
-      "percent": 76.28
+      "covered": 1939,
+      "executable": 2452,
+      "percent": 79.08
     },
     "React/JS": {
-      "covered": 1323,
-      "executable": 1619,
-      "percent": 81.72
+      "covered": 1347,
+      "executable": 1644,
+      "percent": 81.93
     },
     "SQL": {
-      "covered": 21,
-      "executable": 21,
+      "covered": 22,
+      "executable": 22,
       "percent": 100.0
     },
     "application": {
-      "covered": 3055,
-      "executable": 3883,
-      "percent": 78.68,
+      "covered": 3308,
+      "executable": 4118,
+      "percent": 80.33,
       "threshold": 70,
       "passed": true
     },
     "business": {
-      "covered": 2702,
-      "executable": 3366,
-      "percent": 80.27,
+      "covered": 2955,
+      "executable": 3601,
+      "percent": 82.06,
       "threshold": 80,
       "passed": true
     }

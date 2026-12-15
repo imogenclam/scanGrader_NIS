@@ -1,7 +1,7 @@
 {
   "summary": {
     "tests_including_subtests": {
-      "pass": 106
+      "pass": 144
     },
     "packages": {
       "pass": 14
@@ -11,12 +11,54 @@
     {
       "Package": "scangrader/cmd/server",
       "Action": "pass",
-      "Elapsed": 1.166
+      "Elapsed": 1.245
     },
     {
       "Package": "scangrader/internal/account",
       "Action": "pass",
-      "Elapsed": 1.117
+      "Elapsed": 1.827
+    },
+    {
+      "Package": "scangrader/internal/ai",
+      "Test": "TestAPIMiraReadsRenderedPageAndGradesTranscript",
+      "Action": "pass",
+      "Elapsed": 0.36
+    },
+    {
+      "Package": "scangrader/internal/ai",
+      "Test": "TestAPIMiraConfigurationRespectsExplicitEndpoints",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/ai",
+      "Test": "TestAPIMiraRejectsUnreadableAndTruncatedPages/stop[НЕРАЗБОРЧИВО]",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/ai",
+      "Test": "TestAPIMiraRejectsUnreadableAndTruncatedPages/stop_",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/ai",
+      "Test": "TestAPIMiraRejectsUnreadableAndTruncatedPages/length$x=2",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/ai",
+      "Test": "TestAPIMiraRejectsUnreadableAndTruncatedPages",
+      "Action": "pass",
+      "Elapsed": 0.01
+    },
+    {
+      "Package": "scangrader/internal/ai",
+      "Test": "TestExplicitServiceConfigurationAndPublicProvenance/SG_MODEL_URL",
+      "Action": "pass",
+      "Elapsed": 0
     },
     {
       "Package": "scangrader/internal/ai",
@@ -45,12 +87,6 @@
     {
       "Package": "scangrader/internal/ai",
       "Test": "TestExplicitServiceConfigurationAndPublicProvenance/SG_OCR_MODEL",
-      "Action": "pass",
-      "Elapsed": 0
-    },
-    {
-      "Package": "scangrader/internal/ai",
-      "Test": "TestExplicitServiceConfigurationAndPublicProvenance/SG_MODEL_URL",
       "Action": "pass",
       "Elapsed": 0
     },
@@ -116,13 +152,13 @@
     },
     {
       "Package": "scangrader/internal/ai",
-      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/нечитаемое_решение",
+      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/балл_за_пределами_условия",
       "Action": "pass",
       "Elapsed": 0
     },
     {
       "Package": "scangrader/internal/ai",
-      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/ответ_без_вариантов",
+      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/нечитаемое_решение",
       "Action": "pass",
       "Elapsed": 0
     },
@@ -134,25 +170,25 @@
     },
     {
       "Package": "scangrader/internal/ai",
-      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/балл_за_пределами_условия",
-      "Action": "pass",
-      "Elapsed": 0
-    },
-    {
-      "Package": "scangrader/internal/ai",
       "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/пустая_рекомендация",
       "Action": "pass",
       "Elapsed": 0
     },
     {
       "Package": "scangrader/internal/ai",
-      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/квота",
+      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/ответ_без_вариантов",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/ai",
+      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/сервис_временно_недоступен",
       "Action": "pass",
       "Elapsed": 6
     },
     {
       "Package": "scangrader/internal/ai",
-      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/сервис_временно_недоступен",
+      "Test": "TestModelFailuresKeepGradesUnpublishedAndHideProviderMessage/квота",
       "Action": "pass",
       "Elapsed": 6
     },
@@ -166,40 +202,40 @@
       "Package": "scangrader/internal/ai",
       "Test": "TestOCRRefusesIncompleteTranscriptionAndSupportsCancellation",
       "Action": "pass",
-      "Elapsed": 0.01
+      "Elapsed": 0.02
     },
     {
       "Package": "scangrader/internal/ai",
       "Test": "TestRenderedScanToDraft",
       "Action": "pass",
-      "Elapsed": 0.51
+      "Elapsed": 0.32
     },
     {
       "Package": "scangrader/internal/ai",
       "Test": "TestReviewReusesOnlyCompleteOCRForSameInputAndModel",
       "Action": "pass",
-      "Elapsed": 1.49
+      "Elapsed": 1.75
     },
     {
       "Package": "scangrader/internal/ai",
       "Action": "pass",
-      "Elapsed": 8.305
+      "Elapsed": 8.795
     },
     {
       "Package": "scangrader/internal/classroom/classroomstore",
       "Action": "pass",
-      "Elapsed": 1.117
+      "Elapsed": 1.589
     },
     {
       "Package": "scangrader/internal/email",
       "Test": "TestConfiguredSenderDeliversCodeWithTLSAndAuthentication",
       "Action": "pass",
-      "Elapsed": 0.04
+      "Elapsed": 0.05
     },
     {
       "Package": "scangrader/internal/email",
       "Action": "pass",
-      "Elapsed": 1.552
+      "Elapsed": 1.234
     },
     {
       "Package": "scangrader/internal/grading",
@@ -210,48 +246,84 @@
     {
       "Package": "scangrader/internal/grading",
       "Action": "pass",
-      "Elapsed": 0.792
+      "Elapsed": 0.631
+    },
+    {
+      "Package": "scangrader/internal/pdf",
+      "Test": "TestPDFHelperForwardsCoverageDirectory",
+      "Action": "pass",
+      "Elapsed": 0.01
+    },
+    {
+      "Package": "scangrader/internal/pdf",
+      "Test": "TestPDFHelperRequiresLocalNames",
+      "Action": "pass",
+      "Elapsed": 0.2
+    },
+    {
+      "Package": "scangrader/internal/pdf",
+      "Test": "TestPDFHelperReportsUnreadableInput",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/pdf",
+      "Test": "TestPDFHelperMemoryLimit",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/pdf",
+      "Test": "TestPDFHelperMemoryWatchdogBoundary",
+      "Action": "pass",
+      "Elapsed": 0
     },
     {
       "Package": "scangrader/internal/pdf",
       "Test": "TestDownscaleToLongSide",
       "Action": "pass",
-      "Elapsed": 0.36
+      "Elapsed": 0.7
     },
     {
       "Package": "scangrader/internal/pdf",
       "Test": "TestShrinkPDFImages_PhoneSizedPhotoUntouched",
       "Action": "pass",
-      "Elapsed": 0.15
+      "Elapsed": 0.19
+    },
+    {
+      "Package": "scangrader/internal/pdf",
+      "Test": "TestCompressPreservesResolutionOfFormulaScan",
+      "Action": "pass",
+      "Elapsed": 0.36
     },
     {
       "Package": "scangrader/internal/pdf",
       "Test": "TestShrinkPDFImages_PhotoInsidePDF",
       "Action": "pass",
-      "Elapsed": 0.84
+      "Elapsed": 1.47
     },
     {
       "Package": "scangrader/internal/pdf",
       "Test": "TestUploadReportsBlankPagesAndKeepsSparseHandwriting",
       "Action": "pass",
-      "Elapsed": 0.09
+      "Elapsed": 0.21
     },
     {
       "Package": "scangrader/internal/pdf",
       "Test": "TestUploadPageLimitAcceptsFiveAndPreservesOriginal",
       "Action": "pass",
-      "Elapsed": 0.15
+      "Elapsed": 0.25
     },
     {
       "Package": "scangrader/internal/pdf",
       "Test": "TestWorkingCopyKeepsBothPagesAndOriginalBytes",
       "Action": "pass",
-      "Elapsed": 0.32
+      "Elapsed": 0.35
     },
     {
       "Package": "scangrader/internal/pdf",
       "Action": "pass",
-      "Elapsed": 2.2359999999999998
+      "Elapsed": 4.075
     },
     {
       "Package": "scangrader/internal/platform/codes",
@@ -292,7 +364,7 @@
     {
       "Package": "scangrader/internal/platform/codes",
       "Action": "pass",
-      "Elapsed": 0.897
+      "Elapsed": 0.799
     },
     {
       "Package": "scangrader/internal/platform/ratelimit",
@@ -357,7 +429,7 @@
     {
       "Package": "scangrader/internal/platform/ratelimit",
       "Action": "pass",
-      "Elapsed": 0.858
+      "Elapsed": 0.737
     },
     {
       "Package": "scangrader/internal/platform/runes",
@@ -368,18 +440,18 @@
     {
       "Package": "scangrader/internal/platform/runes",
       "Action": "pass",
-      "Elapsed": 0.855
+      "Elapsed": 0.695
     },
     {
       "Package": "scangrader/internal/safe",
       "Action": "pass",
-      "Elapsed": 1.201
+      "Elapsed": 1.3439999999999999
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog/01_ok",
       "Action": "pass",
-      "Elapsed": 0.27
+      "Elapsed": 0.33
     },
     {
       "Package": "scangrader/internal/server",
@@ -391,19 +463,19 @@
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog/03_ok",
       "Action": "pass",
-      "Elapsed": 0.21
+      "Elapsed": 0.22
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog/04_ok",
       "Action": "pass",
-      "Elapsed": 0.22
+      "Elapsed": 0.23
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog/05_ok",
       "Action": "pass",
-      "Elapsed": 0.21
+      "Elapsed": 0.23
     },
     {
       "Package": "scangrader/internal/server",
@@ -415,43 +487,151 @@
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog/07_quota",
       "Action": "pass",
-      "Elapsed": 6.22
+      "Elapsed": 6.26
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog/08_unavailable",
       "Action": "pass",
-      "Elapsed": 6.28
+      "Elapsed": 6.29
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog/09_unreadable",
       "Action": "pass",
-      "Elapsed": 0.28
+      "Elapsed": 0.32
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog/10_malformed",
       "Action": "pass",
-      "Elapsed": 0.28
+      "Elapsed": 0.29
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog/11_range",
       "Action": "pass",
-      "Elapsed": 0.29
+      "Elapsed": 0.32
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestAcceptanceFailuresAndProcessingLog",
       "Action": "pass",
-      "Elapsed": 14.65
+      "Elapsed": 14.88
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestRejectedPublicationRestoresPrivateDraft/расширение",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestRejectedPublicationRestoresPrivateDraft/пустой_файл",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestRejectedPublicationRestoresPrivateDraft/кодировка",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestRejectedPublicationRestoresPrivateDraft/повтор_в_эталоне",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestRejectedPublicationRestoresPrivateDraft/пустой_максимум",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestRejectedPublicationRestoresPrivateDraft/задача_эталона_без_максимума",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestRejectedPublicationRestoresPrivateDraft",
+      "Action": "pass",
+      "Elapsed": 0.67
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestAssignmentDraftAccessIsLimitedToItsAuthorAndSubject",
+      "Action": "pass",
+      "Elapsed": 0.97
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestReferenceTaskHeadings/произвольный_текст",
+      "Action": "pass",
+      "Elapsed": 0.04
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestReferenceTaskHeadings/заголовки_и_комментарий",
+      "Action": "pass",
+      "Elapsed": 0.01
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestReferenceTaskHeadings/дословные_примеры",
+      "Action": "pass",
+      "Elapsed": 0.01
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestReferenceTaskHeadings/ссылка_в_тексте",
+      "Action": "pass",
+      "Elapsed": 0.01
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestReferenceTaskHeadings/дублирующий_заголовок",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestReferenceTaskHeadings/дублирующий_пункт",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestReferenceTaskHeadings/в_эталоне_нет_максимума",
+      "Action": "pass",
+      "Elapsed": 0
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestReferenceTaskHeadings",
+      "Action": "pass",
+      "Elapsed": 0.75
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestOlderFormCannotOverwriteANewerAssignmentDraft",
+      "Action": "pass",
+      "Elapsed": 0.8
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestOversizeReferenceKeepsDraftFieldsForReplacement",
+      "Action": "pass",
+      "Elapsed": 0.67
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestClassroomFromPublicationToApprovedFractionalGrade",
       "Action": "pass",
-      "Elapsed": 2.94
+      "Elapsed": 2.08
     },
     {
       "Package": "scangrader/internal/server",
@@ -505,13 +685,13 @@
       "Package": "scangrader/internal/server",
       "Test": "TestPublicationErrorsLeaveNoAssignmentOrReference",
       "Action": "pass",
-      "Elapsed": 0.94
+      "Elapsed": 0.72
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestSubjectContentsAndProfileAfterJoining",
       "Action": "pass",
-      "Elapsed": 1.45
+      "Elapsed": 1.09
     },
     {
       "Package": "scangrader/internal/server",
@@ -571,13 +751,13 @@
       "Package": "scangrader/internal/server",
       "Test": "TestRestartPreservesOriginalAndProcessesTheNextStudent",
       "Action": "pass",
-      "Elapsed": 0.13
+      "Elapsed": 0.11
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestEditedReferenceNeverProducesDraftForEarlierVersion",
       "Action": "pass",
-      "Elapsed": 0.07
+      "Elapsed": 0.06
     },
     {
       "Package": "scangrader/internal/server",
@@ -607,19 +787,19 @@
       "Package": "scangrader/internal/server",
       "Test": "TestSubmissionUploadDeadlines/writer_without_deadline_support",
       "Action": "pass",
-      "Elapsed": 0.06
+      "Elapsed": 0.11
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestSubmissionUploadDeadlines/known_size_PDF",
       "Action": "pass",
-      "Elapsed": 0.47
+      "Elapsed": 0.62
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestSubmissionUploadDeadlines/chunked_PDF",
       "Action": "pass",
-      "Elapsed": 0.5
+      "Elapsed": 0.51
     },
     {
       "Package": "scangrader/internal/server",
@@ -631,66 +811,114 @@
       "Package": "scangrader/internal/server",
       "Test": "TestSubmissionUploadDeadlines",
       "Action": "pass",
-      "Elapsed": 1.75
+      "Elapsed": 1.96
     },
     {
       "Package": "scangrader/internal/server",
-      "Test": "TestRegistrationUsesOriginalFormUntilEmailIsConfirmed",
+      "Test": "TestSessionCookieTransport/local_HTTP",
       "Action": "pass",
-      "Elapsed": 2.3
+      "Elapsed": 0.65
     },
     {
       "Package": "scangrader/internal/server",
-      "Test": "TestVerifiedTeacherCanCreateOnlyOwnSubjects",
+      "Test": "TestSessionCookieTransport/loopback_IPv4",
       "Action": "pass",
-      "Elapsed": 1.77
+      "Elapsed": 0.63
     },
     {
       "Package": "scangrader/internal/server",
-      "Test": "TestPasswordResetRevokesSessionsAndConsumesOnlyItsCode",
-      "Action": "pass",
-      "Elapsed": 2.33
-    },
-    {
-      "Package": "scangrader/internal/server",
-      "Test": "TestVerificationPersistsAttemptsAndRejectsExpiredCode",
-      "Action": "pass",
-      "Elapsed": 1.09
-    },
-    {
-      "Package": "scangrader/internal/server",
-      "Test": "TestFreshRegistrationCodeCanBeUsedAfterGuessesBeforeSignup",
+      "Test": "TestSessionCookieTransport/loopback_IPv6",
       "Action": "pass",
       "Elapsed": 0.66
     },
     {
       "Package": "scangrader/internal/server",
-      "Test": "TestConcurrentRegistrationCannotIssueMailAfterAddressBecomesRegistered",
+      "Test": "TestSessionCookieTransport/direct_TLS",
       "Action": "pass",
       "Elapsed": 0.61
     },
     {
       "Package": "scangrader/internal/server",
+      "Test": "TestSessionCookieTransport/configured_HTTPS_proxy",
+      "Action": "pass",
+      "Elapsed": 0.57
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestSessionCookieTransport/external_host",
+      "Action": "pass",
+      "Elapsed": 0.58
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestSessionCookieTransport",
+      "Action": "pass",
+      "Elapsed": 3.7
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestRegistrationUsesOriginalFormUntilEmailIsConfirmed",
+      "Action": "pass",
+      "Elapsed": 1.52
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestVerifiedTeacherCanCreateOnlyOwnSubjects",
+      "Action": "pass",
+      "Elapsed": 1.15
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestPasswordResetRevokesSessionsAndConsumesOnlyItsCode",
+      "Action": "pass",
+      "Elapsed": 1.76
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestVerificationPersistsAttemptsAndRejectsExpiredCode",
+      "Action": "pass",
+      "Elapsed": 0.68
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestFreshRegistrationCodeCanBeUsedAfterGuessesBeforeSignup",
+      "Action": "pass",
+      "Elapsed": 0.45
+    },
+    {
+      "Package": "scangrader/internal/server",
+      "Test": "TestConcurrentRegistrationCannotIssueMailAfterAddressBecomesRegistered",
+      "Action": "pass",
+      "Elapsed": 0.34
+    },
+    {
+      "Package": "scangrader/internal/server",
       "Test": "TestQueueRetriesCompletedDraftWithoutRepeatingGrading",
       "Action": "pass",
-      "Elapsed": 0.08
+      "Elapsed": 0.07
     },
     {
       "Package": "scangrader/internal/server",
       "Test": "TestQueueRecoversAbandonedReviewAndProcessesFollowingSubmission",
       "Action": "pass",
-      "Elapsed": 0.08
+      "Elapsed": 0.05
     },
     {
       "Package": "scangrader/internal/server",
       "Action": "pass",
-      "Elapsed": 31.124
+      "Elapsed": 34.733
     },
     {
       "Package": "scangrader/internal/storage",
       "Test": "TestAccountMigrationPreservesVersionOneUsersAndSessions",
       "Action": "pass",
-      "Elapsed": 0.1
+      "Elapsed": 0.08
+    },
+    {
+      "Package": "scangrader/internal/storage",
+      "Test": "TestAssignmentDraftMigrationPreservesPublishedAssignments",
+      "Action": "pass",
+      "Elapsed": 0.05
     },
     {
       "Package": "scangrader/internal/storage",
@@ -701,18 +929,18 @@
     {
       "Package": "scangrader/internal/storage",
       "Action": "pass",
-      "Elapsed": 1.251
+      "Elapsed": 1.295
     },
     {
       "Package": "scangrader/web",
       "Test": "TestApplicationRoutesAndPrivateFiles",
       "Action": "pass",
-      "Elapsed": 0.06
+      "Elapsed": 0.07
     },
     {
       "Package": "scangrader/web",
       "Action": "pass",
-      "Elapsed": 0.417
+      "Elapsed": 0.372
     }
   ]
 }
