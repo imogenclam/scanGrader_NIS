@@ -1,6 +1,7 @@
 package server
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
@@ -11,7 +12,6 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"unicode/utf8"
 
 	"scangrader/internal/grading"
 )
@@ -38,6 +38,7 @@ func (a *App) loadAssignment(id int) (assignment, error) {
 	}
 	return d, err
 }
+
 func (a *App) permittedAssignment(r *http.Request, u User) (assignment, error) {
 	id, err := itemID(r)
 	if err != nil {
@@ -49,6 +50,7 @@ func (a *App) permittedAssignment(r *http.Request, u User) (assignment, error) {
 	}
 	return d, a.subjectAccess(d.SubjectID, u)
 }
+
 func form(w http.ResponseWriter, r *http.Request, maxBytes int64) error {
 	r.Body = http.MaxBytesReader(w, r.Body, maxBytes+(128<<10))
 	if err := r.ParseMultipartForm(512 << 10); err != nil {
@@ -60,6 +62,7 @@ func form(w http.ResponseWriter, r *http.Request, maxBytes int64) error {
 	}
 	return nil
 }
+
 func oneFile(r *http.Request, key, extension string, maxBytes int64) (*multipart.FileHeader, error) {
 	parts := r.MultipartForm.File[key]
 	if len(parts) != 1 || len(r.MultipartForm.File) != 1 {
@@ -67,13 +70,14 @@ func oneFile(r *http.Request, key, extension string, maxBytes int64) (*multipart
 	}
 	f := parts[0]
 	if !strings.EqualFold(filepath.Ext(f.Filename), extension) || f.Size == 0 {
-		return nil, reject(400, "Нужен непустой файл "+extension)
+		return f, reject(400, "Нужен непустой файл "+extension)
 	}
 	if f.Size > maxBytes {
-		return nil, reject(413, "Файл превышает допустимый размер")
+		return f, reject(413, "Файл превышает допустимый размер")
 	}
 	return f, nil
 }
+
 func (a *App) saveFile(src io.Reader, pattern string) (string, error) {
 	f, err := os.CreateTemp(a.files, pattern)
 	if err != nil {
@@ -93,69 +97,72 @@ func (a *App) saveFile(src io.Reader, pattern string) (string, error) {
 	}
 	return filepath.Base(f.Name()), nil
 }
+
 func (a *App) publish(w http.ResponseWriter, r *http.Request, u User) error {
-	id, err := itemID(r)
+	id, err := a.teachingSubject(r, u)
 	if err != nil {
 		return err
 	}
-	if u.Role != "teacher" {
-		return reject(403, "Задание публикует преподаватель")
-	}
-	if err = a.subjectAccess(id, u); err != nil {
-		return err
-	}
-	const refLimit = 256 << 10
-	if err = form(w, r, refLimit); err != nil {
+	if err = form(w, r, referenceLimit); err != nil {
 		return err
 	}
 	defer r.MultipartForm.RemoveAll()
-	title, statement := strings.TrimSpace(r.FormValue("title")), strings.TrimSpace(r.FormValue("statement"))
-	if title == "" || utf8.RuneCountInString(title) > 160 || statement == "" || utf8.RuneCountInString(statement) > 16000 {
-		return reject(400, "Укажите название до 160 знаков и условия до 16000 знаков")
+	var d assignmentDraft
+	tasks, err := d.readPublication(r)
+	var problem *fault
+	if errors.As(err, &problem) {
+		return a.saveRejectedPublication(w, r, id, u.ID, d, problem)
 	}
-	var tasks []grading.Task
-	if err = json.Unmarshal([]byte(r.FormValue("tasks")), &tasks); err != nil {
-		return reject(400, "Проверьте номера задач и максимумы")
-	}
-	if err = grading.ValidateTasks(tasks); err != nil {
-		return reject(400, err.Error())
-	}
-	part, err := oneFile(r, "reference", ".tex", refLimit)
 	if err != nil {
 		return err
 	}
-	f, err := part.Open()
+	assignmentID, version, err := a.publishAssignment(r, id, u.ID, d, tasks)
 	if err != nil {
-		return err
-	}
-	defer f.Close()
-	raw, err := io.ReadAll(f)
-	if err != nil {
-		return err
-	}
-	reference := string(raw)
-	if !utf8.Valid(raw) || strings.TrimSpace(reference) == "" || strings.ContainsRune(reference, 0) {
-		return reject(400, "Сохраните эталон .tex как текст в UTF-8")
-	}
-	key, err := a.saveFile(strings.NewReader(reference), "reference-*.tex")
-	if err != nil {
-		return err
-	}
-	encoded, err := json.Marshal(tasks)
-	if err != nil {
-		os.Remove(filepath.Join(a.files, key))
-		return err
-	}
-	version := fmt.Sprintf("%x", sha256.Sum256(raw))
-	var assignmentID int
-	err = a.db.QueryRowContext(r.Context(), `INSERT INTO assignments(subject_id,title,statement,tasks,reference_file,reference_version) VALUES (?,?,?,?,?,?) RETURNING id`, id, title, statement, string(encoded), key, version).Scan(&assignmentID)
-	if err != nil {
-		os.Remove(filepath.Join(a.files, key))
 		return err
 	}
 	writeJSON(w, 201, map[string]any{"id": assignmentID, "reference_version": version})
 	return nil
 }
+
+func (a *App) publishAssignment(r *http.Request, subjectID, teacherID int, d assignmentDraft, tasks []grading.Task) (int, string, error) {
+	encoded, err := json.Marshal(tasks)
+	if err != nil {
+		return 0, "", err
+	}
+	// Синхронизация файла с диском не должна удерживать блокировку записи SQLite.
+	key, err := a.saveFile(bytes.NewReader(d.ReferenceData), "reference-*.tex")
+	if err != nil {
+		return 0, "", err
+	}
+	committed := false
+	defer func() {
+		if !committed {
+			os.Remove(filepath.Join(a.files, key))
+		}
+	}()
+
+	tx, err := a.assignmentTransaction(r, subjectID, teacherID)
+	if err != nil {
+		return 0, "", err
+	}
+	defer tx.Rollback()
+	version := fmt.Sprintf("%x", sha256.Sum256(d.ReferenceData))
+	var assignmentID int
+	err = tx.QueryRowContext(r.Context(), `INSERT INTO assignments(subject_id,title,statement,tasks,reference_file,reference_version)
+		VALUES (?,?,?,?,?,?) RETURNING id`, subjectID, strings.TrimSpace(d.Title), strings.TrimSpace(d.Statement), string(encoded), key, version).Scan(&assignmentID)
+	if err != nil {
+		return 0, "", err
+	}
+	if _, err := tx.ExecContext(r.Context(), "DELETE FROM assignment_drafts WHERE subject_id=? AND teacher_id=?", subjectID, teacherID); err != nil {
+		return 0, "", err
+	}
+	if err := tx.Commit(); err != nil {
+		return 0, "", err
+	}
+	committed = true
+	return assignmentID, version, nil
+}
+
 func (a *App) reference(w http.ResponseWriter, r *http.Request, u User) error {
 	if u.Role != "teacher" {
 		return reject(403, "Эталон доступен преподавателю предмета")

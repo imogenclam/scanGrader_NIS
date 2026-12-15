@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: Scan Grader
-  version: 0.3.0
+  version: 0.4.0
   description: Контракт Classroom и оценивания письменных работ. Все идентификаторы ресурсов положительны.
 servers:
 - url: /
@@ -410,7 +410,8 @@ paths:
       summary: Опубликовать задание с закрытым эталоном
       tags:
       - Classroom
-      description: Доступно преподавателю предмета. Каждый успешный вызов создаёт новое задание.
+      description: Доступно преподавателю предмета. После проверки сервис публикует задание и удаляет черновик автора
+        в одной транзакции. При ошибке в полях прочитанной формы сервис сохраняет один закрытый черновик автора в предмете.
       requestBody:
         required: true
         content:
@@ -425,15 +426,54 @@ paths:
               schema:
                 $ref: '#/components/schemas/Published'
         '400':
-          $ref: '#/components/responses/400'
+          description: Исправьте данные формы. При сохранении полей сервер возвращает draft_saved и draft_version.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicationError'
         '401':
           $ref: '#/components/responses/401'
         '403':
           $ref: '#/components/responses/403'
         '404':
           $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
         '413':
-          $ref: '#/components/responses/413'
+          description: Превышен размер файла или тела запроса. Для прочитанной формы сохраняются поля и имя файла.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicationError'
+        '500':
+          $ref: '#/components/responses/500'
+  /api/subjects/{id}/assignment-draft:
+    parameters:
+    - $ref: '#/components/parameters/ID'
+    get:
+      operationId: assignmentDraft
+      summary: Восстановить собственный черновик задания
+      description: Доступно преподавателю предмета. В отсутствие его черновика значение draft равно null.
+      tags:
+      - Classroom
+      responses:
+        '200':
+          description: Поля для исправления, закрытый эталон, причина отказа и версия черновика.
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - draft
+                properties:
+                  draft:
+                    $ref: '#/components/schemas/AssignmentDraft'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
         '500':
           $ref: '#/components/responses/500'
   /api/assignments/{id}:
@@ -1071,6 +1111,9 @@ components:
       - subject
       - assignments
       properties:
+        has_assignment_draft:
+          type: boolean
+          description: Выдаётся преподавателю предмета и относится только к его собственному черновику.
         subject:
           $ref: '#/components/schemas/Subject'
         assignments:
@@ -1317,13 +1360,52 @@ components:
           type: string
           enum:
           - queued
+    PublicationError:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: string
+        draft_saved:
+          type: boolean
+          description: Значение true подтверждает запись черновика.
+        draft_version:
+          type: string
+          description: Версия сохранённого черновика.
+    AssignmentDraft:
+      type: object
+      nullable: true
+      required: [title, statement, tasks, reference_name, reference_data, problem, version]
+      properties:
+        title:
+          type: string
+        statement:
+          type: string
+        tasks:
+          type: string
+          description: Исходное значение поля tasks, включая незаполненные максимумы.
+        reference_name:
+          type: string
+        reference_data:
+          type: string
+          format: byte
+          nullable: true
+          description: Байты файла до 256 КиБ в Base64. При отсутствии файла или превышении лимита возвращается null.
+        problem:
+          type: string
+          description: Причина отказа в публикации.
+        version:
+          type: string
     PublicationForm:
       type: object
       required:
       - title
       - statement
       - tasks
-      - reference
+      anyOf:
+      - required: [reference]
+      - required: [oversize_reference]
       properties:
         title:
           type: string
@@ -1341,6 +1423,15 @@ components:
           type: string
           format: binary
           description: Один непустой файл .tex, текст UTF-8 до 262144 байт.
+        draft_version:
+          type: string
+          description: Для новой формы передаётся пустая строка, при исправлении — версия прочитанного черновика.
+            Несовпадение даёт 409. Поле необязательно для клиентов без контроля версий.
+        oversize_reference:
+          type: string
+          minLength: 1
+          description: Если выбранный файл превышает лимит, интерфейс передаёт только его имя вместо reference.
+            Ответ имеет код 413 и позволяет восстановить остальные поля.
     SubmissionForm:
       type: object
       required:

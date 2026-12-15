@@ -145,6 +145,15 @@ func (a *App) subject(w http.ResponseWriter, r *http.Request, u User) error {
 	if err = rows.Err(); err != nil {
 		return err
 	}
-	writeJSON(w, 200, map[string]any{"subject": s, "assignments": list})
+	detail := map[string]any{"subject": s, "assignments": list}
+	if u.Role == "teacher" {
+		var hasDraft bool
+		err = a.db.QueryRowContext(r.Context(), "SELECT EXISTS(SELECT 1 FROM assignment_drafts WHERE subject_id=? AND teacher_id=?)", id, u.ID).Scan(&hasDraft)
+		if err != nil {
+			return err
+		}
+		detail["has_assignment_draft"] = hasDraft
+	}
+	writeJSON(w, 200, detail)
 	return nil
 }

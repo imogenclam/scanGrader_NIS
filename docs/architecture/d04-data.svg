@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="910" viewBox="0 0 1200 910" role="img" aria-labelledby="title desc">
   <title id="title">D-04. Ключи и связи в SQLite</title>
-  <desc id="desc">Архитектура Scan Grader. ADR-002, ADR-003 · NFR-002, NFR-003, NFR-007, NFR-012. Состояние MVP на 25 ноября 2026 года.</desc>
+  <desc id="desc">Архитектура Scan Grader. ADR-002, ADR-003 · NFR-002, NFR-003, NFR-007, NFR-012. Релиз-кандидат от 11 декабря 2026 года.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 8" markerWidth="8" markerHeight="7" refX="9" refY="4" orient="auto">
       <path d="M0,0 L10,4 L0,8 z" fill="#4A6276" />
@@ -11,7 +11,7 @@
   <text x="36" y="41.1" fill="#187579" font-family="Arial, sans-serif" font-size="15" text-anchor="start" font-weight="700">SCAN GRADER  /  АРХИТЕКТУРА  /  D-04</text>
   <text x="36" y="88.56" fill="#1D3349" font-family="Arial, sans-serif" font-size="34" text-anchor="start" font-weight="700">Ключи и связи в SQLite</text>
   <text x="36" y="864.1" fill="#4A6276" font-family="Arial, sans-serif" font-size="15" text-anchor="start">ADR-002, ADR-003 · NFR-002, NFR-003, NFR-007, NFR-012</text>
-  <text x="36" y="889.6" fill="#4A6276" font-family="Arial, sans-serif" font-size="15" text-anchor="start">MVP · 25.11.2026</text>
+  <text x="36" y="889.6" fill="#4A6276" font-family="Arial, sans-serif" font-size="15" text-anchor="start">КТ-4 · 11.12.2026</text>
   <rect x="28" y="116" width="1144" height="595" rx="8" fill="none" stroke="#93A7B6" stroke-dasharray="8 5" />
   <text x="44" y="139.1" fill="#4A6276" font-family="Arial, sans-serif" font-size="15" text-anchor="start" font-weight="700">Закрытый том · внешние ключи SQLite · NFR-003, NFR-007</text>
   <rect x="60" y="177" width="255" height="122" rx="8" fill="#F0F1FC" stroke="#7375A8" stroke-width="1.4" />
@@ -79,7 +79,13 @@
   <polyline points="188,177 188,157 1149,157 1149,505 1134,505" fill="none" stroke="#4A6276" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#arrow)" />
   <rect x="750" y="130" width="333" height="21" fill="white" />
   <text x="916.5" y="145.6" fill="#4A6276" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">1 : N · автор / утвердивший</text>
-  <text x="36" y="748.44" fill="#1D3349" font-family="Arial, sans-serif" font-size="16" text-anchor="start">Поля tasks, draft, final и review_context содержат JSON. Файлы PDF и .tex находятся вне БД. Их имена хранятся в строках заданий и сдач.</text>
+  <polyline points="707,448 725,448 725,655 820,655" fill="none" stroke="#4A6276" stroke-width="1.7" marker-end="url(#arrow)" />
+  <text x="773" y="646" fill="#4A6276" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">1 : 0..1</text>
+  <rect x="820" y="613" width="314" height="82" rx="8" fill="#F0F1FC" stroke="#7375A8" stroke-width="1.4" />
+  <text x="977" y="637" fill="#1D3349" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">assignment_drafts</text>
+  <text x="977" y="660" fill="#4A6276" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">PK / FK (subject_id, teacher_id)</text>
+  <text x="977" y="681" fill="#4A6276" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">tasks, reference_data, problem, version</text>
+  <text x="36" y="748.44" fill="#1D3349" font-family="Arial, sans-serif" font-size="16" text-anchor="start">Оригиналы работ и опубликованные эталоны хранятся в закрытых файлах. Текст эталона в черновике хранится в SQLite.</text>
   <text x="36" y="780.44" fill="#1D3349" font-family="Arial, sans-serif" font-size="16" text-anchor="start">Ключи подтверждения и сброса разделены префиксом. Для адресов действующих аккаунтов применяется уникальный индекс.</text>
   <text x="36" y="833.1" fill="#4A6276" font-family="Arial, sans-serif" font-size="15" text-anchor="start">PK — первичный ключ, FK — внешний ключ, UQ — ограничение уникальности. Стрелка 1 : N идёт от родителя к зависимым строкам.</text>
 </svg>

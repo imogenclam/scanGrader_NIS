@@ -22,15 +22,18 @@ type Grade struct {
 
 func ValidateTasks(tasks []Task) error {
 	if len(tasks) == 0 || len(tasks) > 100 {
-		return fmt.Errorf("укажите от 1 до 100 задач")
+		return fmt.Errorf("Укажите от 1 до 100 задач.")
 	}
 	sort.Slice(tasks, func(i, j int) bool { return tasks[i].Number < tasks[j].Number })
 	for i, task := range tasks {
-		if task.Number < 1 || task.Number > 1000 || (i > 0 && tasks[i-1].Number == task.Number) {
-			return fmt.Errorf("номера задач должны быть положительными и уникальными")
+		if task.Number < 1 || task.Number > 1000 {
+			return fmt.Errorf("Укажите номера задач от 1 до 1000.")
+		}
+		if i > 0 && tasks[i-1].Number == task.Number {
+			return fmt.Errorf("В списке баллов повторяется номер задачи %d.", task.Number)
 		}
 		if !(task.Max > 0 && task.Max <= 10000) {
-			return fmt.Errorf("проверьте максимум для задачи %d", task.Number)
+			return fmt.Errorf("Укажите максимальный балл для задачи %d. Допустимо значение больше нуля и до 10 000 включительно.", task.Number)
 		}
 	}
 	return nil

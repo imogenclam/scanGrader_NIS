@@ -14,7 +14,7 @@
         <mxCell id="4" vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#4A6276;fontStyle=0;spacing=0;" value="ADR-002, ADR-003 · NFR-002, NFR-003, NFR-007, NFR-012">
           <mxGeometry x="36" y="848" width="1130" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="5" vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#4A6276;fontStyle=0;spacing=0;" value="MVP · 25.11.2026">
+        <mxCell id="5" vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#4A6276;fontStyle=0;spacing=0;" value="КТ-4 · 11.12.2026">
           <mxGeometry x="36" y="874" width="1130" height="21" as="geometry" />
         </mxCell>
         <mxCell id="6" vertex="1" parent="1" style="rounded=1;arcSize=4;fillColor=none;strokeColor=#93A7B6;dashed=1;dashPattern=8 5;" value="">
@@ -146,7 +146,16 @@
         <mxCell id="33" vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;fillColor=white;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#4A6276;fontStyle=0;spacing=0;" value="1 : N · автор / утвердивший">
           <mxGeometry x="750" y="130" width="333" height="21" as="geometry" />
         </mxCell>
-        <mxCell id="34" vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#1D3349;fontStyle=0;spacing=0;" value="Поля tasks, draft, final и review_context содержат JSON. Файлы PDF и .tex находятся вне БД. Их имена хранятся в строках заданий и сдач.">
+        <mxCell id="37" vertex="1" parent="1" style="rounded=1;arcSize=8;html=1;whiteSpace=wrap;fillColor=#F0F1FC;strokeColor=#7375A8;strokeWidth=1.5;align=center;verticalAlign=middle;fontSize=15;fontFamily=Arial;fontColor=#1D3349;" value="&lt;b style=&quot;font-size:19px;&quot;&gt;assignment_drafts&lt;/b&gt;&lt;br/&gt;PK / FK (subject_id, teacher_id)&lt;br/&gt;tasks, reference_data, problem, version">
+          <mxGeometry x="820" y="613" width="314" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="38" edge="1" parent="1" source="12" target="37" style="noEdgeStyle=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;strokeColor=#4A6276;strokeWidth=1.6;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="725" y="448"/><mxPoint x="725" y="655"/></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="39" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#4A6276;" value="1 : 0..1">
+          <mxGeometry x="734" y="628" width="78" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="34" vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#1D3349;fontStyle=0;spacing=0;" value="Оригиналы работ и опубликованные эталоны хранятся в закрытых файлах. Текст эталона в черновике хранится в SQLite.">
           <mxGeometry x="36" y="731" width="1125" height="24" as="geometry" />
         </mxCell>
         <mxCell id="35" vertex="1" parent="1" style="text;html=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=16;fontColor=#1D3349;fontStyle=0;spacing=0;" value="Ключи подтверждения и сброса разделены префиксом. Для адресов действующих аккаунтов применяется уникальный индекс.">

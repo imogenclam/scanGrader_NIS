@@ -21,11 +21,11 @@ import (
 	xdraw "golang.org/x/image/draw"
 )
 
-// длинная сторона фото в сдаче: карандаш читается, вес в разы меньше
-const maxScanSide = 1900
+// Длинная сторона A4 при 300 dpi. До этого размера сохраняем разрешение формул.
+const maxScanSide = 3508
 
-// телефон уже ужал до 2000 px, сканер даёт 1920: пережатие только портит JPEG
-const shrinkSkipSide = maxScanSide * 115 / 100
+// Небольшие снимки (обычно 1920–2000 px) уже сжаты телефоном или сканером.
+const shrinkSkipSide = 2185
 
 const shrinkTimeout = 2 * time.Minute
 
@@ -181,7 +181,7 @@ func shrinkPDFImagesLocal(src, dst string) {
 		fmt.Println("same")
 		return
 	}
-	slog.Info("PDF: фото уменьшены", "file", src, "px", maxScanSide, "from", info.Size(), "to", written)
+	slog.Info("PDF: рабочая копия сжата", "file", src, "max_side_px", maxScanSide, "from", info.Size(), "to", written)
 	fmt.Println("ok")
 }
 

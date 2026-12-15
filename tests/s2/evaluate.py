@@ -21,7 +21,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def load(path):
+def read_json(path):
     def bad_number(value):
         raise ValueError(f"invalid JSON number: {value}")
     def distinct(pairs):
@@ -30,10 +30,11 @@ def load(path):
             require(key not in result, f"duplicate JSON key: {key}")
             result[key] = value
         return result
-    with path.open(encoding="utf-8-sig") as handle:
-        value = json.load(handle, parse_float=Decimal, parse_constant=bad_number, object_pairs_hook=distinct)
+    data = path.read_bytes()
+    value = json.loads(data.decode("utf-8-sig"), parse_float=Decimal,
+                       parse_constant=bad_number, object_pairs_hook=distinct)
     require(isinstance(value, dict), "input must be a JSON object")
-    return value
+    return value, hashlib.sha256(data).hexdigest()
 
 
 def number(value):
@@ -150,8 +151,7 @@ def provenance(row, config, start, end):
     return start <= when <= end and meta.get("reference_sha256") == ref
 
 
-def evaluate(expert, observed):
-    labels = expert_labels(expert)
+def evaluate(labels, observed):
     rows = attempts(observed)
     require(text(observed.get("run_id")), "a run_id is required")
     start, end = timestamp(observed["started_at"]), timestamp(observed["finished_at"])
@@ -169,8 +169,7 @@ def evaluate(expert, observed):
     known_config = isinstance(config, dict)
     return {
         "run_id": observed["run_id"], "started_at": start.isoformat(), "finished_at": end.isoformat(),
-        "expert_version": expert["version"], "expected_cases": 20,
-        "set_checksums_sha256": hashlib.sha256((HERE / "checksums.sha256").read_bytes()).hexdigest(),
+        "expected_cases": len(CASES),
         "accuracy": {t: accuracy(labels, first, CASES, t, n) for t, n in zip(TASKS, (16, 14))},
         "alternative_proofs": {"at_least_five": len(alt) >= 5, "case_ids": alt, **accuracy(labels, first, alt, "proof")},
         "outcomes": {"observed_first_attempts": len(first), "all_20_recorded": len(first) == 20,
@@ -192,16 +191,35 @@ def evaluate(expert, observed):
     }
 
 
+def report_for(expert_path, results_path):
+    expert, digest = read_json(expert_path)
+    labels = expert_labels(expert)
+    inputs = {"expert_version": expert["version"], "expert_file_sha256": digest}
+    if results_path is None:
+        require(sum(row["alternative_correct_proof"] for row in labels.values()) >= 5,
+                "Для S2 требуются хотя бы пять верных альтернативных доказательств.")
+        return inputs
+
+    observed, results_digest = read_json(results_path)
+    inputs["manifest_sha256"] = hashlib.sha256((HERE / "manifest.json").read_bytes()).hexdigest()
+    inputs["set_checksums_sha256"] = hashlib.sha256((HERE / "checksums.sha256").read_bytes()).hexdigest()
+    # В ручных журналах до появления collect.mjs отпечатков могло не быть.
+    for key, value in inputs.items():
+        if "worklist" in observed or key in observed:
+            require(observed.get(key) == value, f"journal does not match the input file: {key}")
+    return {**inputs, "results_file_sha256": results_digest, **evaluate(labels, observed)}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--expert", required=True, type=Path)
-    p.add_argument("--results", required=True, type=Path)
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--results", type=Path)
+    mode.add_argument("--check-expert", action="store_true", help="validate reviewed labels before a run")
     p.add_argument("--output", type=Path, help="new report file; default is stdout")
     args = p.parse_args()
     try:
-        result = evaluate(load(args.expert), load(args.results))
-        result["expert_file_sha256"] = hashlib.sha256(args.expert.read_bytes()).hexdigest()
-        result["results_file_sha256"] = hashlib.sha256(args.results.read_bytes()).hexdigest()
+        result = report_for(args.expert, args.results)
         report = json.dumps(result, indent=2, ensure_ascii=False) + "\n"
         if args.output:
             with args.output.open("x", encoding="utf-8") as out:
