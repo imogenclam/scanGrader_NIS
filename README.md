@@ -2,6 +2,10 @@
 
 Scan Grader помогает преподавателю проверять письменные работы по математике. Студент вступает в предмет по коду и сдаёт решение в PDF. Преподаватель прикрепляет к заданию закрытый эталон в формате `.tex`. ИИ сопоставляет с ним работу и предлагает балл с пояснением по каждой задаче. Итог утверждает преподаватель.
 
+## Проверка на рукописных работах
+
+Коллега из МГУ предоставил 40 работ по математическому анализу с оценками и комментариями. Мы сравнили их с черновиками Gemini 3.1 Pro. Выводы совпали по 264 из 388 подпунктов, для которых было возможно сравнение. Средняя абсолютная разница итоговых оценок составила 15,44 балла из 100. [Методика и выводы](docs/quality/report.md#проверка-рукописных-работ-по-математическому-анализу) · [Результаты в PDF](docs/quality/msu-study.pdf)
+
 ## Локальный запуск
 
 Для локального запуска нужен Docker Compose 2.24 или новее. Скопируйте `.env.example` в `.env` и укажите `APIMIRA_KEY`, чтобы включить ИИ-проверку. По умолчанию и для чтения, и для оценки используется `anthropic/claude-sonnet-4.6`. При пустом ключе преподаватель проверяет работы вручную. Выполните команды из корня проекта. [Настройки](.env.example) · [Docker Compose](compose.yaml)
@@ -54,4 +58,4 @@ node tests/contract/classroom.mjs ./scangrader
 | КТ-1 | Согласованы границы MVP и распределение работы. [Версия cp1-r3](https://github.com/imogenclam/scanGrader_NIS/tree/cp1-r3) · [Коммит 6409f7a](https://github.com/imogenclam/scanGrader_NIS/commit/6409f7a6dfde55a056cbcce9bfade47b7742e70f) |
 | КТ-2 | Преподаватель утверждает оценку через API, а студент получает сохранённый результат. [Версия cp2-r2](https://github.com/imogenclam/scanGrader_NIS/tree/cp2-r2) · [Коммит b23b18b](https://github.com/imogenclam/scanGrader_NIS/commit/b23b18b83ea02b7ce0e6707df4c4ea84a0c5ba0c) · [GitHub Actions](https://github.com/imogenclam/scanGrader_NIS/actions/runs/45469503310) |
 | КТ-3 | Реализован путь от сдачи PDF до публикации оценки. На контрольном примере `2 + 2 = 4` APIMira распознала запись и выставила 1 балл из 1. [Коммит 439488e](https://github.com/imogenclam/scanGrader_NIS/commit/439488e45752fc951764adfce54fd30869b34bbd) · [PR № 4](https://github.com/imogenclam/scanGrader_NIS/pull/4) · [Результат ИИ-проверки](docs/quality/evidence/apimira-smoke.json) |
-| КТ-4 | Приёмка релиз-кандидата в локальном контейнерном окружении. [ПСИ и результаты](docs/acceptance/protocol.md) · [Отчёт качества](docs/quality/report.md) · [Откат](docs/operations/drill.json) · [Восстановление](docs/operations/restore-s1.json) |
+| КТ-4 | Приёмка релиз-кандидата в локальном контейнерном окружении и проверка двух заданий по математическому анализу. [ПСИ и результаты](docs/acceptance/protocol.md) · [Отчёт о качестве](docs/quality/report.md) · [Сравнение с проверкой преподавателя](docs/quality/msu-study.pdf) · [Откат](docs/operations/drill.json) · [Восстановление](docs/operations/restore-s1.json) |
